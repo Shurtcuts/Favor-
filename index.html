@@ -1,142 +1,1848 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>A Special Page</title>
-
-<style>
-    body {
-        margin: 0;
-        font-family: Arial, sans-serif;
-        background: linear-gradient(to bottom, #ffe6f0, #e6ccff);
-        color: #333;
-        text-align: center;
-    }
-
-    header {
-        padding: 60px 20px;
-        background: rgba(255,255,255,0.4);
-    }
-
-    h1 {
-        font-size: 40px;
-        color: #d63384;
-    }
-
-    p {
-        font-size: 18px;
-        max-width: 700px;
-        margin: auto;
-        line-height: 1.6;
-    }
-
-    .btn {
-        margin-top: 20px;
-        padding: 12px 25px;
-        border: none;
-        background: #d63384;
-        color: white;
-        font-size: 16px;
-        border-radius: 25px;
-        cursor: pointer;
-        transition: 0.3s;
-    }
-
-    .btn:hover {
-        background: #a61e66;
-    }
-
-    section {
-        padding: 50px 20px;
-    }
-
-    .card-container {
-        display: flex;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 20px;
-    }
-
-    .card {
-        background: white;
-        padding: 20px;
-        border-radius: 15px;
-        width: 200px;
-        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        transition: 0.3s;
-    }
-
-    .card:hover {
-        transform: scale(1.05);
-    }
-
-    footer {
-        padding: 20px;
-        font-size: 14px;
-        background: rgba(255,255,255,0.4);
-    }
-
-    #popup {
-        display: none;
-        position: fixed;
-        top: 40%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        background: white;
-        padding: 20px;
-        border-radius: 15px;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-    }
-</style>
+	<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+	<title></title>
+	<meta name="generator" content="LibreOffice 26.8.2.2 (Linux)"/>
+	<meta name="created" content="00:00:00"/>
+	<meta name="changed" content="00:00:00"/>
+	<style type="text/css">
+		@page { size: 8.27in 11.69in; margin: 0.79in }
+		p { margin-bottom: 0.1in; line-height: 115%; background: transparent }
+		pre { font-size: 10pt; font-family: "Liberation Mono", monospace; background: transparent }
+	</style>
 </head>
+<body lang="en-US" link="#000080" vlink="#800000" dir="ltr"><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot; data-theme=&quot;dark&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot; /&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot; /&gt;
+&lt;meta name=&quot;theme-color&quot; content=&quot;#0B1B33&quot; /&gt;
+&lt;title&gt;Calcora — Advanced Scientific Calculator&lt;/title&gt;
 
-<body>
+&lt;!-- ================= ADMOB NATIVE BRIDGE METADATA ================= --&gt;
+&lt;meta name=&quot;admob-app-id&quot; content=&quot;ca-app-pub-4144623947446284~7968598589&quot; /&gt;
+&lt;meta name=&quot;admob-interstitial-id&quot; content=&quot;ca-app-pub-4144623947446284/1403190234&quot; /&gt;
+&lt;meta name=&quot;google-ads-app-id&quot; content=&quot;ca-app-pub-4144623947446284~7968598589&quot; /&gt;
+&lt;meta name=&quot;google-mobile-ads-sdk&quot; content=&quot;true&quot; /&gt;
+&lt;meta name=&quot;android-permission&quot; content=&quot;android.permission.INTERNET&quot; /&gt;
+&lt;!-- ================================================================ --&gt;
 
-<header>
-    <h1>A Special Tribute 💖</h1>
-    <p>
-        This page is created to appreciate someone who brings calmness,
-        beauty, and positive energy wherever she goes. My Favor my Favorite 😊
-    </p>
-    <button class="btn" onclick="showMessage()">Click for Surprise</button>
-</header>
+&lt;style&gt;
+:root{
+  --bg:#0B1220; --bg2:#0F1A2E; --panel:#101B30; --panel2:#152340;
+  --line:#1E2E4A; --ink:#E7EEF9; --muted:#8FA3BF;
+  --accent:#3B82F6; --accent2:#60A5FA; --gold:#F5C451;
+  --num:#1A2540; --num-h:#223058; --fn:#132038; --fn-h:#1A2A48;
+  --op:#1E3A8A; --op-h:#2447A8; --eq:#2563EB; --eq-h:#1D4ED8;
+  --danger:#EF4444; --ok:#10B981; --warn:#F59E0B;
+  --radius:14px; --radius-sm:10px;
+  --shadow:0 8px 28px -10px rgba(0,0,0,.55);
+  --shadow-sm:0 3px 10px -4px rgba(0,0,0,.5);
+}
+[data-theme=&quot;light&quot;]{
+  --bg:#F4F7FB; --bg2:#E9EFF7; --panel:#FFFFFF; --panel2:#F1F5FB;
+  --line:#D9E2EF; --ink:#0F1B2D; --muted:#5A6B85;
+  --accent:#2563EB; --accent2:#1D4ED8; --gold:#B8860B;
+  --num:#F8FAFD; --num-h:#EAF0F9; --fn:#EEF3FB; --fn-h:#E0E9F7;
+  --op:#1E3A8A; --op-h:#2447A8; --eq:#2563EB; --eq-h:#1D4ED8;
+  --shadow:0 10px 28px -12px rgba(15,27,45,.18);
+  --shadow-sm:0 3px 10px -4px rgba(15,27,45,.15);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:system-ui,-apple-system,&quot;Segoe UI&quot;,Roboto,Inter,sans-serif;
+  background:radial-gradient(1200px 800px at 80% -10%,var(--bg2),var(--bg));
+  color:var(--ink); min-height:100vh; line-height:1.5;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input,select,textarea{font-family:inherit;color:var(--ink);background:var(--panel2);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,130,246,.2)}
+h1,h2,h3,h4{margin:0 0 .5em;line-height:1.2;color:var(--ink)}
+h1{font-size:22px}
+h2{font-size:20px}
+h3{font-size:16px}
+h4{font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+small{color:var(--muted)}
 
-<section>
-    <h2>What Makes Her Special ✨</h2>
-    <div class="card-container">
-        <div class="card">Kind Heart 💕</div>
-        <div class="card">Beautiful Mind 🧠</div>
-        <div class="card">Calm Spirit 🌸</div>
-    </div>
-</section>
+/* Shell */
+.app{max-width:1180px;margin:0 auto;padding:14px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);margin-bottom:14px}
+.topbar .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.topbar .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.topbar .meta{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted)}
+.icon-btn{width:38px;height:38px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;transition:.15s}
+.icon-btn:hover{background:var(--fn-h)}
 
-<section>
-    <h2>Short Message 💌</h2>
-    <p>
-        Sometimes people come quietly into our lives, but they leave a
-        lasting impact that words cannot fully explain.
-    </p>
-</section>
+/* Tabs (top nav for desktop, scroll for mobile) */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:14px;box-shadow:var(--shadow-sm);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:6px;transition:.15s;white-space:nowrap}
+.tab:hover{background:var(--fn-h);color:var(--ink)}
+.tab.active{background:var(--accent);color:#fff}
+.tab svg{width:16px;height:16px}
 
-<div id="popup">
-    <h3>😊 Just So You Know</h3>
-    <p>You are appreciated more than you think.</p>
-    <button class="btn" onclick="hideMessage()">Close</button>
-</div>
+/* Panels */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.panel + .panel{margin-top:14px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.panel-head h2{margin:0}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
 
-<footer>
-    Made with respect and simplicity ❤️
-</footer>
+/* Calculator layout */
+.calc-wrap{display:grid;grid-template-columns:1fr 340px;gap:14px;align-items:start}
+@media(max-width:900px){.calc-wrap{grid-template-columns:1fr}}
 
-<script>
-    function showMessage() {
-        document.getElementById("popup").style.display = "block";
+.display{
+  background:linear-gradient(180deg,var(--bg2),var(--bg));
+  border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px;
+  min-height:130px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;overflow:hidden;
+}
+.display .expr{font-family:&quot;SFMono-Regular&quot;,Menlo,Consolas,monospace;font-size:15px;color:var(--muted);word-break:break-all;min-height:22px}
+.display .result{font-family:&quot;SFMono-Regular&quot;,Menlo,Consolas,monospace;font-size:36px;font-weight:600;color:var(--ink);word-break:break-all;text-align:right;line-height:1.1}
+.display .result.error{color:var(--danger);font-size:20px}
+.display .badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--fn);color:var(--muted);border:1px solid var(--line);letter-spacing:.03em}
+.badge.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+.keys{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.key{
+  padding:14px 6px;border-radius:12px;font-size:16px;font-weight:600;
+  background:var(--num);color:var(--ink);border:1px solid var(--line);
+  box-shadow:var(--shadow-sm);transition:transform .08s ease,background .15s;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  min-height:52px;user-select:none;
+}
+.key small{font-size:10px;color:var(--muted);font-weight:500}
+.key:hover{background:var(--num-h)}
+.key:active{transform:scale(.96)}
+.key.fn{background:var(--fn);font-size:13px;font-weight:600}
+.key.fn:hover{background:var(--fn-h)}
+.key.op{background:var(--op);color:#fff;font-size:18px}
+.key.op:hover{background:var(--op-h)}
+.key.eq{background:var(--eq);color:#fff;font-size:20px}
+.key.eq:hover{background:var(--eq-h)}
+.key.danger{background:rgba(239,68,68,.14);color:var(--danger);border-color:rgba(239,68,68,.3)}
+.key.danger:hover{background:rgba(239,68,68,.22)}
+.key.wide{grid-column:span 2}
+.key.tall{grid-row:span 2}
+@media(max-width:600px){
+  .key{padding:12px 4px;font-size:14px;min-height:48px}
+  .key.fn{font-size:11px}
+}
+
+/* Angle mode switch */
+.mode-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.mode-btn{padding:6px 12px;border-radius:8px;font-size:12px;font-weight:700;background:var(--fn);color:var(--muted);border:1px solid var(--line);letter-spacing:.04em}
+.mode-btn.active{background:var(--gold);color:#0B1220;border-color:var(--gold)}
+.toggle-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.toggle-btn{padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;background:var(--fn);color:var(--muted);border:1px solid var(--line)}
+.toggle-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* History */
+.history-list{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow-y:auto;padding-right:4px}
+.hist-item{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:&quot;SFMono-Regular&quot;,Menlo,monospace;font-size:13px;cursor:pointer;transition:.15s;position:relative}
+.hist-item:hover{background:var(--fn-h);border-color:var(--accent)}
+.hist-item .h-expr{color:var(--muted);font-size:12px;word-break:break-all}
+.hist-item .h-res{color:var(--ink);font-weight:600;margin-top:2px;word-break:break-all}
+.hist-item .h-time{color:var(--muted);font-size:10px;margin-top:4px}
+.hist-item .h-del{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:6px;background:transparent;color:var(--muted);display:grid;place-items:center;font-size:14px;opacity:0;transition:.15s}
+.hist-item:hover .h-del{opacity:1}
+.hist-item .h-del:hover{background:rgba(239,68,68,.2);color:var(--danger)}
+
+/* Working steps */
+.steps{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-family:&quot;SFMono-Regular&quot;,Menlo,monospace;font-size:13px;color:var(--ink);line-height:1.7;white-space:pre-wrap;max-height:260px;overflow-y:auto}
+.steps strong{color:var(--accent2)}
+
+/* Field rows */
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.field .hint{font-size:11px;color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0}
+
+/* Buttons */
+.btn{padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;background:var(--accent);color:#fff;transition:.15s;border:1px solid transparent;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{background:var(--accent2)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:var(--fn);color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{background:var(--fn-h)}
+.btn.danger{background:rgba(239,68,68,.15);color:var(--danger);border-color:rgba(239,68,68,.3)}
+.btn.danger:hover{background:rgba(239,68,68,.25)}
+.btn.gold{background:var(--gold);color:#0B1220}
+.btn.sm{padding:7px 12px;font-size:12px}
+
+/* Results */
+.result-box{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px;font-family:&quot;SFMono-Regular&quot;,Menlo,monospace;font-size:14px;line-height:1.8;white-space:pre-wrap;color:var(--ink)}
+.result-box .ok{color:var(--ok)}
+.result-box .err{color:var(--danger)}
+
+/* Tables */
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line)}
+.tbl th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--panel2);font-weight:700}
+.tbl input{width:70px;padding:6px 8px;font-size:14px;text-align:right}
+
+/* Matrix grid */
+.matrix{display:grid;gap:6px}
+.matrix input{text-align:center;padding:8px;font-size:14px}
+
+/* Graph */
+.graph-wrap{position:relative;background:var(--panel2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.graph-svg{display:block;width:100%;height:auto;aspect-ratio:16/10;background:var(--bg)}
+.graph-controls{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.graph-controls button{padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;background:var(--fn);border:1px solid var(--line);color:var(--ink)}
+.graph-controls button:hover{background:var(--fn-h)}
+.fn-inputs{display:flex;flex-direction:column;gap:6px}
+.fn-row{display:flex;gap:6px;align-items:center}
+.fn-row input[type=&quot;color&quot;]{width:34px;height:34px;padding:2px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);cursor:pointer}
+
+/* Converter */
+.conv-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.conv-grid{grid-template-columns:1fr}}
+
+/* Toast */
+.toasts{position:fixed;bottom:16px;right:16px;display:flex;flex-direction:column;gap:8px;z-index:200;max-width:300px}
+.toast{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);padding:10px 14px;border-radius:10px;font-size:13px;font-weight:500;box-shadow:var(--shadow);animation:slideUp .25s ease}
+.toast.err{border-left-color:var(--danger)}
+.toast.ok{border-left-color:var(--ok)}
+@keyframes slideUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+.hidden{display:none!important}
+
+/* Section-specific */
+.frac-display{font-size:18px;font-family:&quot;SFMono-Regular&quot;,Menlo,monospace;text-align:center;padding:16px;background:var(--panel2);border-radius:10px;margin:10px 0;min-height:60px;display:grid;place-items:center}
+.frac-out{display:flex;flex-direction:column;align-items:center;font-size:20px;font-weight:600;line-height:1.1}
+.frac-out .bar{border-top:2px solid var(--ink);width:100%;min-width:40px;margin:2px 0}
+
+.elem-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;max-height:220px;overflow-y:auto;padding:8px;background:var(--panel2);border-radius:10px}
+.elem-btn{padding:8px 10px;background:var(--fn);border:1px solid var(--line);border-radius:8px;font-size:12px;text-align:left;transition:.12s}
+.elem-btn:hover{background:var(--fn-h)}
+.elem-btn strong{color:var(--accent2);margin-right:4px}
+
+/* AdMob ad placeholder (hidden in browser; shown if AdMob native banner container is injected) */
+#admobBannerSlot{display:none;padding:6px;text-align:center;background:var(--panel);border-top:1px solid var(--line);position:fixed;bottom:0;left:0;right:0;z-index:45;min-height:52px}
+body.has-admob-banner #admobBannerSlot{display:block}
+body.has-admob-banner .app{padding-bottom:78px}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;app&quot;&gt;
+  &lt;div class=&quot;topbar&quot;&gt;
+    &lt;div class=&quot;brand&quot;&gt;&lt;span class=&quot;dot&quot;&gt;&lt;/span&gt;&lt;span&gt;Calcora&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;meta&quot;&gt;
+      &lt;span id=&quot;clock&quot;&gt;&lt;/span&gt;
+      &lt;button class=&quot;icon-btn&quot; id=&quot;themeBtn&quot; title=&quot;Toggle theme&quot;&gt;
+        &lt;svg width=&quot;18&quot; height=&quot;18&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot;&gt;&lt;path d=&quot;M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z&quot;/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;nav class=&quot;tabs&quot; id=&quot;tabs&quot;&gt;&lt;/nav&gt;
+  &lt;div id=&quot;views&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;toasts&quot; id=&quot;toasts&quot;&gt;&lt;/div&gt;
+
+&lt;!-- AdMob banner placeholder (shown automatically when native banner is available) --&gt;
+&lt;div id=&quot;admobBannerSlot&quot;&gt;&lt;/div&gt;
+
+&lt;script&gt;
+/* ============================================================
+   ADVANCED SCIENTIFIC CALCULATOR — Complete single-file app
+   Sections: 1. Utilities · 2. Math engine (parser/eval) ·
+             3. Fractions · 4. Equations · 5. Statistics ·
+             6. Matrices · 7. Complex · 8. Physics ·
+             9. Chemistry · 10. Converter · 11. Graphing ·
+             12. Views · 13. Boot
+   ============================================================ */
+
+/* ---------- 1. Utilities ---------- */
+const $ = (s, r=document) =&gt; r.querySelector(s);
+const $$ = (s, r=document) =&gt; [...r.querySelectorAll(s)];
+const esc = s =&gt; String(s ?? '').replace(/[&amp;&lt;&gt;&quot;']/g, c =&gt; ({'&amp;':'&amp;amp;','&lt;':'&amp;lt;','&gt;':'&amp;gt;','&quot;':'&amp;quot;',&quot;'&quot;:'&amp;#39;'}[c]));
+const uid = () =&gt; Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4);
+function toast(msg, type='ok'){
+  const el = document.createElement('div');
+  el.className = 'toast ' + type;
+  el.textContent = msg;
+  $('#toasts').appendChild(el);
+  setTimeout(()=&gt;{ el.style.transition='.25s'; el.style.opacity='0'; el.style.transform='translateY(8px)'; setTimeout(()=&gt;el.remove(), 260); }, 2600);
+}
+const LS = {
+  get(k, def){ try{ const v = localStorage.getItem('scalc:'+k); return v ? JSON.parse(v) : def; }catch(e){ return def; } },
+  set(k, v){ try{ localStorage.setItem('scalc:'+k, JSON.stringify(v)); }catch(e){} }
+};
+
+/* Formatting: display up to 12 significant digits, trim trailing zeros */
+function fmt(n){
+  if (typeof n === 'string') return n;
+  if (!isFinite(n)) throw new MathError('Result is not a finite number');
+  if (Number.isNaN(n)) throw new MathError('Result is undefined');
+  if (n === 0) return '0';
+  const abs = Math.abs(n);
+  if (abs &gt;= 1e12 || abs &lt; 1e-9) {
+    let s = n.toExponential(9);
+    s = s.replace(/\.?0+e/, 'e');
+    return s.replace('e', '×10^');
+  }
+  let s = parseFloat(n.toPrecision(12)).toString();
+  if (s.includes('e')) s = s.replace('e', '×10^');
+  return s;
+}
+
+class MathError extends Error {
+  constructor(msg){ super(msg); this.name = 'MathError'; }
+}
+
+/* ---------- 2. Math engine ---------- */
+const CONSTANTS = { 'π': Math.PI, 'pi': Math.PI, 'e': Math.E, 'phi': (1+Math.sqrt(5))/2, 'tau': Math.PI*2 };
+
+const OPERATORS = {
+  '+': { prec:2, assoc:'L', fn:(a,b)=&gt;a+b, arity:2, sym:'+', label:'Add' },
+  '-': { prec:2, assoc:'L', fn:(a,b)=&gt;a-b, arity:2, sym:'−', label:'Subtract' },
+  '*': { prec:3, assoc:'L', fn:(a,b)=&gt;a*b, arity:2, sym:'×', label:'Multiply' },
+  '/': { prec:3, assoc:'L', fn:(a,b)=&gt;{ if(b===0) throw new MathError('Division by zero'); return a/b; }, arity:2, sym:'÷', label:'Divide' },
+  '^': { prec:4, assoc:'R', fn:(a,b)=&gt;{ const r = Math.pow(a,b); if(Number.isNaN(r)) throw new MathError('Invalid power'); return r; }, arity:2, sym:'^', label:'Power' },
+  'mod':{ prec:3, assoc:'L', fn:(a,b)=&gt;{ if(b===0) throw new MathError('Modulo by zero'); return a - b*Math.floor(a/b); }, arity:2, sym:' mod ', label:'Modulo' },
+  'u-': { prec:5, assoc:'R', fn:(a)=&gt;-a, arity:1, sym:'−', label:'Negate' },
+  'u+': { prec:5, assoc:'R', fn:(a)=&gt;a, arity:1, sym:'+', label:'Unary plus' }
+};
+
+function angleFactor(mode){
+  if (mode === 'DEG') return Math.PI/180;
+  if (mode === 'GRAD') return Math.PI/200;
+  return 1;
+}
+
+const FUNCS = {
+  sin:   { arity:1, fn:(x,mode)=&gt; snapTrig(Math.sin(x*angleFactor(mode))) },
+  cos:   { arity:1, fn:(x,mode)=&gt; snapTrig(Math.cos(x*angleFactor(mode))) },
+  tan:   { arity:1, fn:(x,mode)=&gt;{
+    const a = x*angleFactor(mode);
+    const c = Math.cos(a);
+    if (Math.abs(c) &lt; 1e-15) throw new MathError('tan is undefined here');
+    return snapTrig(Math.tan(a));
+  }},
+  asin:  { arity:1, fn:(x,mode)=&gt;{ if(x&lt;-1||x&gt;1) throw new MathError('sin⁻¹ is defined on [−1, 1]'); return Math.asin(x)/angleFactor(mode); }},
+  acos:  { arity:1, fn:(x,mode)=&gt;{ if(x&lt;-1||x&gt;1) throw new MathError('cos⁻¹ is defined on [−1, 1]'); return Math.acos(x)/angleFactor(mode); }},
+  atan:  { arity:1, fn:(x,mode)=&gt; Math.atan(x)/angleFactor(mode) },
+  sinh:  { arity:1, fn:x=&gt; Math.sinh(x) },
+  cosh:  { arity:1, fn:x=&gt; Math.cosh(x) },
+  tanh:  { arity:1, fn:x=&gt; Math.tanh(x) },
+  log:   { arity:1, fn:x=&gt;{ if(x&lt;=0) throw new MathError('log requires a positive argument'); return Math.log10(x); }},
+  ln:    { arity:1, fn:x=&gt;{ if(x&lt;=0) throw new MathError('ln requires a positive argument'); return Math.log(x); }},
+  logb:  { arity:2, fn:(x,b)=&gt;{ if(x&lt;=0||b&lt;=0||b===1) throw new MathError('Invalid log base'); return Math.log(x)/Math.log(b); }},
+  exp:   { arity:1, fn:x=&gt; Math.exp(x) },
+  sqrt:  { arity:1, fn:x=&gt;{ if(x&lt;0) throw new MathError('√ of negative number'); return Math.sqrt(x); }},
+  cbrt:  { arity:1, fn:x=&gt; Math.cbrt(x) },
+  nthroot:{arity:2, fn:(x,n)=&gt;{ if(n===0) throw new MathError('Root index cannot be 0'); if(x&lt;0){ if(n%2!==0) return -Math.pow(-x,1/n); throw new MathError('Even root of negative'); } return Math.pow(x,1/n); }},
+  abs:   { arity:1, fn:Math.abs },
+  floor: { arity:1, fn:Math.floor },
+  ceil:  { arity:1, fn:Math.ceil },
+  round: { arity:1, fn:Math.round },
+  fact:  { arity:1, fn:x=&gt;{
+    if (x &lt; 0) throw new MathError('Factorial requires a non-negative integer');
+    if (!Number.isInteger(x)) throw new MathError('Factorial requires an integer');
+    if (x &gt; 170) throw new MathError('Factorial overflow (n &gt; 170)');
+    let r = 1; for (let i=2; i&lt;=x; i++) r *= i; return r;
+  }},
+};
+
+function snapTrig(v){
+  if (Math.abs(v) &lt; 1e-13) return 0;
+  if (Math.abs(v - 1) &lt; 1e-13) return 1;
+  if (Math.abs(v + 1) &lt; 1e-13) return -1;
+  if (Math.abs(v - 0.5) &lt; 1e-13) return 0.5;
+  if (Math.abs(v + 0.5) &lt; 1e-13) return -0.5;
+  return v;
+}
+
+function tokenize(src){
+  const tokens = [];
+  let i = 0;
+  const s = src.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/,/g,'');
+  while (i &lt; s.length) {
+    const c = s[i];
+    if (c === ' ') { i++; continue; }
+    if (/[0-9.]/.test(c)) {
+      let j = i;
+      while (j &lt; s.length &amp;&amp; /[0-9.]/.test(s[j])) j++;
+      if (s[j] === 'e' || s[j] === 'E') {
+        let k = j+1;
+        if (s[k] === '+' || s[k] === '-') k++;
+        if (/[0-9]/.test(s[k])) { while(k&lt;s.length &amp;&amp; /[0-9]/.test(s[k])) k++; j = k; }
+      }
+      tokens.push({ type:'num', value: parseFloat(s.slice(i,j)) });
+      i = j; continue;
     }
-
-    function hideMessage() {
-        document.getElementById("popup").style.display = "none";
+    if (c === 'π') { tokens.push({ type:'num', value: Math.PI }); i++; continue; }
+    if (/[a-zA-Z]/.test(c)) {
+      let j = i;
+      while (j &lt; s.length &amp;&amp; /[a-zA-Z]/.test(s[j])) j++;
+      const word = s.slice(i,j);
+      if (word === 'e') { tokens.push({ type:'num', value: Math.E }); i = j; continue; }
+      if (CONSTANTS[word] !== undefined) { tokens.push({ type:'num', value: CONSTANTS[word] }); i = j; continue; }
+      if (FUNCS[word]) { tokens.push({ type:'func', name: word }); i = j; continue; }
+      if (word === 'mod') { tokens.push({ type:'op', op: 'mod' }); i = j; continue; }
+      throw new MathError('Unknown token: ' + word);
     }
-</script>
+    if ('+-*/^()!'.includes(c)) {
+      if (c === '!') { tokens.push({ type:'op', op:'fact' }); }
+      else if (c === '(' || c === ')') { tokens.push({ type:'paren', value: c }); }
+      else { tokens.push({ type:'op', op: c }); }
+      i++; continue;
+    }
+    throw new MathError('Invalid character: ' + c);
+  }
+  return tokens;
+}
 
+function insertImplicit(tokens){
+  const out = [];
+  for (let i = 0; i &lt; tokens.length; i++) {
+    const t = tokens[i];
+    if (out.length) {
+      const prev = out[out.length-1];
+      const prevEndsValue = (prev.type==='num' || (prev.type==='paren' &amp;&amp; prev.value===')') || (prev.type==='op' &amp;&amp; prev.op==='!'));
+      const startsValue = (t.type==='num' || t.type==='func' || (t.type==='paren' &amp;&amp; t.value==='('));
+      if (prevEndsValue &amp;&amp; startsValue) {
+        out.push({ type:'op', op:'*' });
+      }
+    }
+    out.push(t);
+  }
+  return out;
+}
+
+function foldFactorials(tokens){
+  const out = [];
+  for (let i = 0; i &lt; tokens.length; i++) {
+    const t = tokens[i];
+    if (t.type==='op' &amp;&amp; t.op==='fact') {
+      const last = out.pop();
+      if (!last) throw new MathError('Misplaced factorial');
+      out.push({ type:'func-call', name:'fact', args:[last] });
+    } else {
+      out.push(t);
+    }
+  }
+  return out;
+}
+
+function markUnary(tokens){
+  const out = [];
+  for (let i = 0; i &lt; tokens.length; i++) {
+    const t = tokens[i];
+    if (t.type==='op' &amp;&amp; (t.op==='+' || t.op==='-')) {
+      const prev = out[out.length-1];
+      const atStart = !prev;
+      const afterOp = prev &amp;&amp; (prev.type==='op' || (prev.type==='paren' &amp;&amp; prev.value==='('));
+      if (atStart || afterOp) {
+        out.push({ type:'op', op: 'u' + t.op });
+        continue;
+      }
+    }
+    out.push(t);
+  }
+  return out;
+}
+
+function toRPN(tokens){
+  const output = [];
+  const stack = [];
+  const isFunc = t =&gt; t.type==='func';
+  const isOp = t =&gt; t.type==='op';
+  const isParen = t =&gt; t.type==='paren';
+
+  for (let i = 0; i &lt; tokens.length; i++) {
+    const t = tokens[i];
+    if (t.type==='num') { output.push(t); continue; }
+    if (t.type==='func-call') { output.push(t); continue; }
+    if (isFunc(t)) { stack.push(t); continue; }
+    if (isOp(t)) {
+      const o1 = OPERATORS[t.op];
+      while (stack.length) {
+        const top = stack[stack.length-1];
+        if (isOp(top)) {
+          const o2 = OPERATORS[top.op];
+          if (o2.prec &gt; o1.prec || (o2.prec === o1.prec &amp;&amp; o1.assoc === 'L')) {
+            output.push(stack.pop()); continue;
+          }
+        }
+        if (isFunc(top)) { output.push(stack.pop()); continue; }
+        break;
+      }
+      stack.push(t); continue;
+    }
+    if (isParen(t)) {
+      if (t.value === '(') { stack.push(t); }
+      else {
+        while (stack.length &amp;&amp; !(stack[stack.length-1].type==='paren' &amp;&amp; stack[stack.length-1].value==='(')) {
+          output.push(stack.pop());
+        }
+        if (!stack.length) throw new MathError('Unbalanced parentheses');
+        stack.pop();
+        if (stack.length &amp;&amp; isFunc(stack[stack.length-1])) output.push(stack.pop());
+      }
+      continue;
+    }
+  }
+  while (stack.length) {
+    const t = stack.pop();
+    if (t.type==='paren') throw new MathError('Unbalanced parentheses');
+    output.push(t);
+  }
+  return output;
+}
+
+function evalRPN(rpn, mode){
+  const stack = [];
+  const steps = [];
+  for (let i = 0; i &lt; rpn.length; i++) {
+    const t = rpn[i];
+    if (t.type==='num') { stack.push({ v: t.value, s: fmtSimple(t.value) }); continue; }
+    if (t.type==='func-call') {
+      const args = t.args.map(a=&gt;{
+        if (a.type==='num') return a.value;
+        return evalRPN([a], mode).value;
+      });
+      const f = FUNCS[t.name];
+      const val = f.fn(...args, mode);
+      const argStr = args.map(x=&gt;fmtSimple(x)).join(', ');
+      steps.push(`${t.name}(${argStr}) = ${fmt(val)}`);
+      stack.push({ v: val, s: `${t.name}(${argStr})` });
+      continue;
+    }
+    if (t.type==='func') {
+      const arg = stack.pop();
+      if (!arg) throw new MathError('Missing argument for ' + t.name);
+      const f = FUNCS[t.name];
+      if (!f) throw new MathError('Unknown function: ' + t.name);
+      const val = f.fn(arg.v, mode);
+      steps.push(`${t.name}(${arg.s}) = ${fmt(val)}`);
+      stack.push({ v: val, s: `${t.name}(${arg.s})` });
+      continue;
+    }
+    if (t.type==='op') {
+      const o = OPERATORS[t.op];
+      if (!o) throw new MathError('Unknown operator: ' + t.op);
+      if (o.arity === 2) {
+        const b = stack.pop(); const a = stack.pop();
+        if (!a || !b) throw new MathError('Malformed expression');
+        const val = o.fn(a.v, b.v);
+        steps.push(`${a.s} ${o.sym} ${b.s} = ${fmt(val)}`);
+        stack.push({ v: val, s: `${a.s} ${o.sym} ${b.s}` });
+      } else {
+        const a = stack.pop();
+        if (!a) throw new MathError('Malformed expression');
+        const val = o.fn(a.v);
+        steps.push(`${o.sym}${a.s} = ${fmt(val)}`);
+        stack.push({ v: val, s: `${o.sym}${a.s}` });
+      }
+      continue;
+    }
+  }
+  if (stack.length !== 1) throw new MathError('Invalid expression');
+  return { value: stack[0].v, steps };
+}
+
+function fmtSimple(n){
+  if (Number.isInteger(n) &amp;&amp; Math.abs(n) &lt; 1e15) return String(n);
+  return fmt(n);
+}
+
+function evaluate(expr, mode='DEG'){
+  if (!expr.trim()) throw new MathError('Empty expression');
+  const src = expr
+    .replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-')
+    .replace(/√/g,'sqrt').replace(/∛/g,'cbrt')
+    .replace(/sin⁻¹/g,'asin').replace(/cos⁻¹/g,'acos').replace(/tan⁻¹/g,'atan');
+  let tokens = tokenize(src);
+  tokens = insertImplicit(tokens);
+  tokens = foldFactorials(tokens);
+  tokens = markUnary(tokens);
+  const rpn = toRPN(tokens);
+  return evalRPN(rpn, mode);
+}
+
+/* ---------- 3. Fractions ---------- */
+function gcd(a,b){ a=a&lt;0n?-a:a; b=b&lt;0n?-b:b; while(b){ [a,b]=[b,a%b]; } return a; }
+class Frac {
+  constructor(n, d=1n){
+    n = BigInt(n); d = BigInt(d);
+    if (d === 0n) throw new MathError('Fraction denominator cannot be zero');
+    if (d &lt; 0n) { n = -n; d = -d; }
+    const g = gcd(n,d) || 1n;
+    this.n = n / g; this.d = d / g;
+  }
+  add(o){ return new Frac(this.n*o.d + o.n*this.d, this.d*o.d); }
+  sub(o){ return new Frac(this.n*o.d - o.n*this.d, this.d*o.d); }
+  mul(o){ return new Frac(this.n*o.n, this.d*o.d); }
+  div(o){ return new Frac(this.n*o.d, this.d*o.n); }
+  toDecimal(){ return Number(this.n) / Number(this.d); }
+  toString(){ return this.d === 1n ? String(this.n) : `${this.n}/${this.d}`; }
+}
+function decToFrac(x, maxDen=100000){
+  if (!isFinite(x)) throw new MathError('Cannot convert non-finite number');
+  let sign = x &lt; 0 ? -1 : 1; x = Math.abs(x);
+  let bestN = 0n, bestD = 1n, bestErr = Infinity;
+  for (let d = 1; d &lt;= maxDen; d++) {
+    const n = Math.round(x * d);
+    const err = Math.abs(x - n/d);
+    if (err &lt; bestErr - 1e-15) { bestErr = err; bestN = BigInt(n); bestD = BigInt(d); if (err &lt; 1e-12) break; }
+  }
+  return new Frac(BigInt(sign) * bestN, bestD);
+}
+
+/* ---------- 4. Equation solvers ---------- */
+function solveLinear(a,b){
+  if (a === 0) { if (b === 0) return { type:'infinite', msg:'Infinitely many solutions' }; return { type:'none', msg:'No solution' }; }
+  return { type:'unique', root: -b/a };
+}
+function solveQuadratic(a,b,c){
+  if (a === 0) return solveLinear(b,c);
+  const D = b*b - 4*a*c;
+  const steps = [];
+  steps.push(`Discriminant D = b² − 4ac`);
+  steps.push(`D = (${fmt(b)})² − 4(${fmt(a)})(${fmt(c)}) = ${fmt(D)}`);
+  let nature, roots;
+  if (D &gt; 0) { nature = 'Two distinct real roots'; roots = [(-b + Math.sqrt(D))/(2*a), (-b - Math.sqrt(D))/(2*a)]; }
+  else if (D === 0) { nature = 'Repeated real root'; roots = [-b/(2*a)]; }
+  else { nature = 'Two complex conjugate roots'; const re = -b/(2*a), im = Math.sqrt(-D)/(2*a); roots = [`${fmt(re)} + ${fmt(im)}i`, `${fmt(re)} − ${fmt(im)}i`]; }
+  steps.push(`Roots: x = (−b ± √D) / 2a`);
+  return { type:'quadratic', a,b,c, D, nature, roots, steps };
+}
+function solve2x2(a1,b1,c1,a2,b2,c2){
+  const det = a1*b2 - a2*b1;
+  if (det === 0) return { type:'singular', msg:'The system has no unique solution (determinant is 0).' };
+  const x = (c1*b2 - c2*b1) / det;
+  const y = (a1*c2 - a2*c1) / det;
+  return { type:'unique', x, y, det };
+}
+
+/* ---------- 5. Statistics ---------- */
+function computeStats(nums){
+  const n = nums.length;
+  if (!n) throw new MathError('Enter at least one number');
+  const sorted = [...nums].sort((a,b)=&gt;a-b);
+  const sum = nums.reduce((a,b)=&gt;a+b, 0);
+  const mean = sum / n;
+  const median = n % 2 ? sorted[(n-1)/2] : (sorted[n/2-1] + sorted[n/2])/2;
+  const freq = {};
+  nums.forEach(x=&gt; freq[x] = (freq[x]||0)+1);
+  const maxFreq = Math.max(...Object.values(freq));
+  const modes = Object.keys(freq).filter(k=&gt; freq[k]===maxFreq).map(Number);
+  const range = sorted[n-1] - sorted[0];
+  const sqDevPop = nums.reduce((a,b)=&gt; a + (b-mean)**2, 0) / n;
+  const sqDevSam = n &gt; 1 ? nums.reduce((a,b)=&gt; a + (b-mean)**2, 0) / (n-1) : NaN;
+  return {
+    n, sum, mean, median, modes, maxFreq, range,
+    varPop: sqDevPop, sdPop: Math.sqrt(sqDevPop),
+    varSam: sqDevSam, sdSam: Math.sqrt(sqDevSam),
+  };
+}
+
+/* ---------- 6. Matrices ---------- */
+function matAdd(A,B,op){
+  if (A.length !== B.length || A[0].length !== B[0].length) throw new MathError('Matrices must be the same size');
+  return A.map((row,i)=&gt; row.map((x,j)=&gt; op==='+' ? x + B[i][j] : x - B[i][j]));
+}
+function matMul(A,B){
+  if (A[0].length !== B.length) throw new MathError('Invalid matrix dimensions for multiplication');
+  const out = [];
+  for (let i=0; i&lt;A.length; i++) {
+    out.push([]);
+    for (let j=0; j&lt;B[0].length; j++) {
+      let s = 0;
+      for (let k=0; k&lt;A[0].length; k++) s += A[i][k] * B[k][j];
+      out[i].push(s);
+    }
+  }
+  return out;
+}
+function matDet(A){
+  const n = A.length;
+  if (n === 1) return A[0][0];
+  if (n === 2) return A[0][0]*A[1][1] - A[0][1]*A[1][0];
+  if (n === 3) {
+    return A[0][0]*(A[1][1]*A[2][2]-A[1][2]*A[2][1])
+         - A[0][1]*(A[1][0]*A[2][2]-A[1][2]*A[2][0])
+         + A[0][2]*(A[1][0]*A[2][1]-A[1][1]*A[2][0]);
+  }
+  throw new MathError('Only 2×2 and 3×3 supported');
+}
+function matTranspose(A){ return A[0].map((_,j)=&gt; A.map(row=&gt; row[j])); }
+function matInverse(A){
+  const n = A.length;
+  const D = matDet(A);
+  if (Math.abs(D) &lt; 1e-12) throw new MathError('Matrix is singular (determinant = 0), no inverse');
+  if (n === 2) {
+    return [
+      [ A[1][1]/D, -A[0][1]/D],
+      [-A[1][0]/D,  A[0][0]/D]
+    ];
+  }
+  if (n === 3) {
+    const c = (r,cRow, cCol) =&gt; {
+      const sub = A.filter((_,i)=&gt; i!==r).map(row=&gt; row.filter((_,j)=&gt; j!==cCol));
+      return matDet(sub) * ((r+cCol) % 2 ? -1 : 1);
+    };
+    const cof = A.map((row,i)=&gt; row.map((_,j)=&gt; c(i,j)));
+    const adj = matTranspose(cof);
+    return adj.map(row=&gt; row.map(x=&gt; x/D));
+  }
+  throw new MathError('Only 2×2 and 3×3 supported');
+}
+
+/* ---------- 7. Complex ---------- */
+class Complex {
+  constructor(re=0, im=0){ this.re = re; this.im = im; }
+  add(o){ return new Complex(this.re+o.re, this.im+o.im); }
+  sub(o){ return new Complex(this.re-o.re, this.im-o.im); }
+  mul(o){ return new Complex(this.re*o.re - this.im*o.im, this.re*o.im + this.im*o.re); }
+  div(o){
+    const d = o.re*o.re + o.im*o.im;
+    if (d === 0) throw new MathError('Division by zero (complex)');
+    return new Complex((this.re*o.re + this.im*o.im)/d, (this.im*o.re - this.re*o.im)/d);
+  }
+  conj(){ return new Complex(this.re, -this.im); }
+  mag(){ return Math.hypot(this.re, this.im); }
+  arg(){ return Math.atan2(this.im, this.re); }
+  toString(){
+    if (Math.abs(this.im) &lt; 1e-12) return fmt(this.re);
+    const imPart = Math.abs(this.im - 1) &lt; 1e-12 ? 'i' : Math.abs(this.im + 1) &lt; 1e-12 ? '−i' : `${fmt(Math.abs(this.im))}i`;
+    if (Math.abs(this.re) &lt; 1e-12) return (this.im &lt; 0 ? '−' : '') + imPart;
+    return `${fmt(this.re)} ${this.im &lt; 0 ? '−' : '+'} ${imPart}`;
+  }
+}
+function parseComplex(str){
+  const s = str.replace(/\s+/g,'').replace(/−/g,'-');
+  if (!s) throw new MathError('Empty complex number');
+  const m = s.match(/^([-+]?\d*\.?\d+)?([-+]?\d*\.?\d*)i?$/);
+  if (!m) throw new MathError('Invalid complex number format');
+  let re = 0, im = 0;
+  if (s.endsWith('i')) {
+    const body = s.slice(0, -1);
+    const idx = Math.max(body.lastIndexOf('+'), body.lastIndexOf('-'));
+    if (idx &gt; 0) {
+      re = parseFloat(body.slice(0, idx));
+      const imStr = body.slice(idx);
+      im = imStr === '+' ? 1 : imStr === '-' ? -1 : parseFloat(imStr);
+    } else {
+      im = body === '+' ? 1 : body === '-' ? -1 : parseFloat(body);
+    }
+    if (Number.isNaN(re)) re = 0;
+    if (Number.isNaN(im)) im = 1;
+  } else {
+    re = parseFloat(s);
+    if (Number.isNaN(re)) throw new MathError('Invalid complex number format');
+  }
+  return new Complex(re, im);
+}
+
+/* ---------- 8. Physics formulas ---------- */
+const PHYSICS = [
+  { id:'speed', label:'Speed', formula:'v = d / t', unit:'m/s',
+    inputs:[{key:'d',label:'Distance',unit:'m'},{key:'t',label:'Time',unit:'s'}],
+    calc:({d,t})=&gt; d / t, note:'Speed is distance travelled per unit time.' },
+  { id:'force', label:'Force', formula:'F = m × a', unit:'N',
+    inputs:[{key:'m',label:'Mass',unit:'kg'},{key:'a',label:'Acceleration',unit:'m/s²'}],
+    calc:({m,a})=&gt; m * a, note:'Newton’s second law of motion.' },
+  { id:'work', label:'Work', formula:'W = F × d', unit:'J',
+    inputs:[{key:'F',label:'Force',unit:'N'},{key:'d',label:'Distance',unit:'m'}],
+    calc:({F,d})=&gt; F * d, note:'Work done by a force over a distance.' },
+  { id:'power', label:'Power', formula:'P = W / t', unit:'W',
+    inputs:[{key:'W',label:'Work',unit:'J'},{key:'t',label:'Time',unit:'s'}],
+    calc:({W,t})=&gt; W / t, note:'Rate of doing work.' },
+  { id:'density', label:'Density', formula:'ρ = m / V', unit:'kg/m³',
+    inputs:[{key:'m',label:'Mass',unit:'kg'},{key:'V',label:'Volume',unit:'m³'}],
+    calc:({m,V})=&gt; m / V, note:'Mass per unit volume.' },
+  { id:'pressure', label:'Pressure', formula:'P = F / A', unit:'Pa',
+    inputs:[{key:'F',label:'Force',unit:'N'},{key:'A',label:'Area',unit:'m²'}],
+    calc:({F,A})=&gt; F / A, note:'Force per unit area.' },
+  { id:'ke', label:'Kinetic Energy', formula:'KE = ½ m v²', unit:'J',
+    inputs:[{key:'m',label:'Mass',unit:'kg'},{key:'v',label:'Velocity',unit:'m/s'}],
+    calc:({m,v})=&gt; 0.5 * m * v*v, note:'Energy due to motion.' },
+  { id:'pe', label:'Potential Energy', formula:'PE = m g h', unit:'J',
+    inputs:[{key:'m',label:'Mass',unit:'kg'},{key:'h',label:'Height',unit:'m'},{key:'g',label:'g (default 9.81)',unit:'m/s²',def:9.81}],
+    calc:({m,h,g})=&gt; m * g * h, note:'Gravitational potential energy (g = 9.81 m/s²).' },
+  { id:'ohm', label:&quot;Ohm's Law&quot;, formula:'V = I R', unit:'V',
+    inputs:[{key:'I',label:'Current',unit:'A'},{key:'R',label:'Resistance',unit:'Ω'}],
+    calc:({I,R})=&gt; I * R, note:'Voltage across a resistance.' },
+  { id:'elecpower', label:'Electrical Power', formula:'P = V I', unit:'W',
+    inputs:[{key:'V',label:'Voltage',unit:'V'},{key:'I',label:'Current',unit:'A'}],
+    calc:({V,I})=&gt; V * I, note:'Power dissipated in an electrical component.' },
+];
+
+/* ---------- 9. Chemistry ---------- */
+const ELEMENTS = {
+  H:1.008, He:4.0026, Li:6.94, Be:9.0122, B:10.81, C:12.011, N:14.007, O:15.999,
+  F:18.998, Ne:20.180, Na:22.990, Mg:24.305, Al:26.982, Si:28.085, P:30.974, S:32.06,
+  Cl:35.45, Ar:39.948, K:39.098, Ca:40.078, Fe:55.845, Cu:63.546, Zn:65.38, Ag:107.87,
+  I:126.90, Ba:137.33, Pb:207.2, Br:79.904, Mn:54.938, Cr:51.996, Ni:58.693, Co:58.933,
+  Sn:118.71, Au:196.97, Hg:200.59, U:238.03, Ti:47.867, V:50.942, Sr:87.62,
+};
+const ELEMENTS_LIST = Object.entries(ELEMENTS).map(([sym,mass])=&gt;({sym, mass}));
+
+function parseFormula(f){
+  let i = 0;
+  function parseGroup(){
+    const counts = {};
+    while (i &lt; f.length) {
+      const c = f[i];
+      if (c === '(') { i++; const inner = parseGroup(); if (f[i] !== ')') throw new MathError('Missing closing parenthesis'); i++; const mult = parseNumber(); for (const k in inner) counts[k] = (counts[k]||0) + inner[k] * mult; }
+      else if (c === ')') { return counts; }
+      else if (/[A-Z]/.test(c)) {
+        let j = i+1;
+        while (j &lt; f.length &amp;&amp; /[a-z]/.test(f[j])) j++;
+        const sym = f.slice(i, j);
+        i = j;
+        if (!ELEMENTS[sym]) throw new MathError('Unknown element: ' + sym);
+        const n = parseNumber();
+        counts[sym] = (counts[sym]||0) + n;
+      } else {
+        throw new MathError('Invalid character in formula: ' + c);
+      }
+    }
+    return counts;
+  }
+  function parseNumber(){
+    let s = '';
+    while (i &lt; f.length &amp;&amp; /[0-9]/.test(f[i])) { s += f[i++]; }
+    return s ? parseInt(s,10) : 1;
+  }
+  const counts = parseGroup();
+  return counts;
+}
+function molarMass(formula){
+  const counts = parseFormula(formula);
+  let total = 0;
+  const parts = [];
+  for (const [sym, n] of Object.entries(counts)) {
+    const m = ELEMENTS[sym];
+    total += m * n;
+    parts.push({ sym, n, m, sub: m*n });
+  }
+  return { total, parts, counts };
+}
+
+/* ---------- 10. Unit converter ---------- */
+const UNITS = {
+  Length: {
+    mm: { label:'Millimetre', toBase: 0.001 },
+    cm: { label:'Centimetre', toBase: 0.01 },
+    m:  { label:'Metre',      toBase: 1 },
+    km: { label:'Kilometre',  toBase: 1000 },
+    in: { label:'Inch',       toBase: 0.0254 },
+    ft: { label:'Foot',       toBase: 0.3048 },
+    mi: { label:'Mile',       toBase: 1609.344 },
+  },
+  Mass: {
+    mg: { label:'Milligram', toBase: 1e-6 },
+    g:  { label:'Gram',      toBase: 1e-3 },
+    kg: { label:'Kilogram',  toBase: 1 },
+    t:  { label:'Tonne',     toBase: 1000 },
+    lb: { label:'Pound',     toBase: 0.45359237 },
+  },
+  Time: {
+    s: { label:'Second', toBase: 1 },
+    min:{ label:'Minute', toBase: 60 },
+    h:  { label:'Hour',   toBase: 3600 },
+    d:  { label:'Day',    toBase: 86400 },
+  },
+  Volume: {
+    ml: { label:'Millilitre', toBase: 1e-6 },
+    l:  { label:'Litre',      toBase: 1e-3 },
+    m3: { label:'Cubic metre',toBase: 1 },
+    gal:{ label:'Gallon (US)',toBase: 0.00378541 },
+  },
+  Energy: {
+    J:  { label:'Joule', toBase: 1 },
+    kJ: { label:'Kilojoule', toBase: 1000 },
+    cal:{ label:'Calorie', toBase: 4.184 },
+    kWh:{ label:'Kilowatt-hour', toBase: 3.6e6 },
+  },
+  Pressure: {
+    Pa: { label:'Pascal', toBase: 1 },
+    kPa:{ label:'Kilopascal', toBase: 1000 },
+    bar:{ label:'Bar', toBase: 100000 },
+    atm:{ label:'Atmosphere', toBase: 101325 },
+  },
+  Temperature: 'special',
+};
+function convertUnit(cat, from, to, v){
+  if (cat === 'Temperature') {
+    let c;
+    if (from === 'C') c = v;
+    else if (from === 'F') c = (v - 32) * 5/9;
+    else if (from === 'K') c = v - 273.15;
+    if (to === 'C') return c;
+    if (to === 'F') return c * 9/5 + 32;
+    if (to === 'K') return c + 273.15;
+    throw new MathError('Unknown temperature unit');
+  }
+  const u = UNITS[cat];
+  return v * u[from].toBase / u[to].toBase;
+}
+
+/* ---------- 11. Graph renderer (SVG) ---------- */
+const GRAPH_DEFAULTS = { xmin:-10, xmax:10, ymin:-6, ymax:6 };
+function renderGraphSVG(canvas, fns, range){
+  const { xmin, xmax, ymin, ymax } = range;
+  const W = 800, H = 500;
+  const sx = x =&gt; (x - xmin) / (xmax - xmin) * W;
+  const sy = y =&gt; H - (y - ymin) / (ymax - ymin) * H;
+  let svg = `&lt;svg viewBox=&quot;0 0 ${W} ${H}&quot; preserveAspectRatio=&quot;xMidYMid meet&quot; class=&quot;graph-svg&quot;&gt;`;
+  svg += `&lt;defs&gt;&lt;clipPath id=&quot;plotclip&quot;&gt;&lt;rect x=&quot;0&quot; y=&quot;0&quot; width=&quot;${W}&quot; height=&quot;${H}&quot;/&gt;&lt;/clipPath&gt;&lt;/defs&gt;`;
+  svg += `&lt;rect x=&quot;0&quot; y=&quot;0&quot; width=&quot;${W}&quot; height=&quot;${H}&quot; fill=&quot;var(--bg)&quot;/&gt;`;
+  const xRange = xmax - xmin, yRange = ymax - ymin;
+  const stepX = niceStep(xRange / 10);
+  const stepY = niceStep(yRange / 8);
+  for (let x = Math.ceil(xmin/stepX)*stepX; x &lt;= xmax; x += stepX) {
+    const px = sx(x);
+    svg += `&lt;line x1=&quot;${px}&quot; y1=&quot;0&quot; x2=&quot;${px}&quot; y2=&quot;${H}&quot; stroke=&quot;var(--line)&quot; stroke-width=&quot;1&quot; opacity=&quot;.45&quot;/&gt;`;
+    if (Math.abs(x) &gt; 1e-9) svg += `&lt;text x=&quot;${px+3}&quot; y=&quot;${sy(0)+14}&quot; font-size=&quot;11&quot; fill=&quot;var(--muted)&quot;&gt;${formatTick(x)}&lt;/text&gt;`;
+  }
+  for (let y = Math.ceil(ymin/stepY)*stepY; y &lt;= ymax; y += stepY) {
+    const py = sy(y);
+    svg += `&lt;line x1=&quot;0&quot; y1=&quot;${py}&quot; x2=&quot;${W}&quot; y2=&quot;${py}&quot; stroke=&quot;var(--line)&quot; stroke-width=&quot;1&quot; opacity=&quot;.45&quot;/&gt;`;
+    if (Math.abs(y) &gt; 1e-9) svg += `&lt;text x=&quot;${sx(0)+6}&quot; y=&quot;${py-4}&quot; font-size=&quot;11&quot; fill=&quot;var(--muted)&quot;&gt;${formatTick(y)}&lt;/text&gt;`;
+  }
+  svg += `&lt;line x1=&quot;0&quot; y1=&quot;${sy(0)}&quot; x2=&quot;${W}&quot; y2=&quot;${sy(0)}&quot; stroke=&quot;var(--muted)&quot; stroke-width=&quot;1.5&quot;/&gt;`;
+  svg += `&lt;line x1=&quot;${sx(0)}&quot; y1=&quot;0&quot; x2=&quot;${sx(0)}&quot; y2=&quot;${H}&quot; stroke=&quot;var(--muted)&quot; stroke-width=&quot;1.5&quot;/&gt;`;
+  svg += `&lt;text x=&quot;${W-16}&quot; y=&quot;${sy(0)-6}&quot; font-size=&quot;12&quot; fill=&quot;var(--muted)&quot;&gt;x&lt;/text&gt;`;
+  svg += `&lt;text x=&quot;${sx(0)+8}&quot; y=&quot;16&quot; font-size=&quot;12&quot; fill=&quot;var(--muted)&quot;&gt;y&lt;/text&gt;`;
+  const colors = ['#3B82F6', '#F5C451', '#10B981', '#F87171', '#A78BFA', '#F472B6'];
+  fns.forEach((f, idx) =&gt; {
+    if (!f.expr || !f.expr.trim()) return;
+    const color = f.color || colors[idx % colors.length];
+    let path = '', pen = false;
+    const samples = 800;
+    let prevY = null;
+    for (let i = 0; i &lt;= samples; i++) {
+      const x = xmin + (xmax - xmin) * i / samples;
+      let y;
+      try { y = f.fn(x); } catch (e) { pen = false; prevY = null; continue; }
+      if (!isFinite(y) || isNaN(y)) { pen = false; prevY = null; continue; }
+      if (prevY !== null &amp;&amp; Math.abs(y - prevY) &gt; (ymax - ymin) * 2) { pen = false; }
+      const X = sx(x), Y = sy(y);
+      if (Y &lt; -1e4 || Y &gt; 1e4) { pen = false; prevY = y; continue; }
+      if (!pen) { path += `M ${X.toFixed(2)} ${Y.toFixed(2)} `; pen = true; }
+      else path += `L ${X.toFixed(2)} ${Y.toFixed(2)} `;
+      prevY = y;
+    }
+    if (path) svg += `&lt;path d=&quot;${path}&quot; fill=&quot;none&quot; stroke=&quot;${color}&quot; stroke-width=&quot;2.2&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot; clip-path=&quot;url(#plotclip)&quot;/&gt;`;
+  });
+  svg += `&lt;/svg&gt;`;
+  canvas.innerHTML = svg;
+}
+function niceStep(raw){
+  const pow = Math.pow(10, Math.floor(Math.log10(raw)));
+  const f = raw / pow;
+  const nf = f &lt; 1.5 ? 1 : f &lt; 3 ? 2 : f &lt; 7 ? 5 : 10;
+  return nf * pow;
+}
+function formatTick(v){
+  if (Math.abs(v) &lt; 1e-9) return '0';
+  const s = fmt(v);
+  return s.replace('×10^', 'e');
+}
+
+function compileFunction(expr){
+  const cached = expr;
+  return function(x){
+    const substituted = cached.replace(/\bx\b/g, `(${x})`);
+    return evaluate(substituted, 'RAD').value;
+  };
+}
+
+/* ---------- 12. Views ---------- */
+const VIEWS = {};
+
+VIEWS.calculator = () =&gt; {
+  const mode = LS.get('mode', 'DEG');
+  return `
+    &lt;div class=&quot;calc-wrap&quot;&gt;
+      &lt;div&gt;
+        &lt;div class=&quot;display&quot; id=&quot;display&quot;&gt;
+          &lt;div class=&quot;badges&quot;&gt;&lt;span class=&quot;badge on&quot; id=&quot;modeBadge&quot;&gt;${mode}&lt;/span&gt;&lt;span class=&quot;badge&quot; id=&quot;angleHint&quot;&gt;trig mode&lt;/span&gt;&lt;/div&gt;
+          &lt;div class=&quot;expr&quot; id=&quot;expr&quot;&gt;&lt;/div&gt;
+          &lt;div class=&quot;result&quot; id=&quot;result&quot;&gt;0&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;mode-row&quot;&gt;
+          &lt;button class=&quot;mode-btn ${mode==='DEG'?'active':''}&quot; data-mode=&quot;DEG&quot;&gt;DEG&lt;/button&gt;
+          &lt;button class=&quot;mode-btn ${mode==='RAD'?'active':''}&quot; data-mode=&quot;RAD&quot;&gt;RAD&lt;/button&gt;
+          &lt;button class=&quot;mode-btn ${mode==='GRAD'?'active':''}&quot; data-mode=&quot;GRAD&quot;&gt;GRAD&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;keys&quot; id=&quot;keys&quot;&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;panel&quot;&gt;
+        &lt;div class=&quot;panel-head&quot;&gt;&lt;h2&gt;History&lt;/h2&gt;&lt;button class=&quot;btn ghost sm&quot; id=&quot;clearHist&quot;&gt;Clear&lt;/button&gt;&lt;/div&gt;
+        &lt;div class=&quot;history-list&quot; id=&quot;histList&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;panel-head&quot; style=&quot;margin-top:16px&quot;&gt;&lt;h2&gt;Working Steps&lt;/h2&gt;&lt;/div&gt;
+        &lt;div class=&quot;steps&quot; id=&quot;stepsBox&quot;&gt;Calculate something to see steps.&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  `;
+};
+
+const KEYS = [
+  { t:'fn', l:'sin', d:'sin(' }, { t:'fn', l:'cos', d:'cos(' }, { t:'fn', l:'tan', d:'tan(' },
+  { t:'fn', l:'sin⁻¹', d:'asin(' }, { t:'fn', l:'cos⁻¹', d:'acos(' }, { t:'fn', l:'tan⁻¹', d:'atan(' },
+  { t:'fn', l:'log', d:'log(' }, { t:'fn', l:'ln', d:'ln(' }, { t:'fn', l:'eˣ', d:'exp(' },
+  { t:'fn', l:'10ˣ', d:'10^' }, { t:'fn', l:'x²', d:'^2' }, { t:'fn', l:'x³', d:'^3' },
+  { t:'fn', l:'√', d:'sqrt(' }, { t:'fn', l:'∛', d:'cbrt(' }, { t:'fn', l:'xʸ', d:'^' },
+  { t:'fn', l:'n!', d:'!' }, { t:'fn', l:'|x|', d:'abs(' }, { t:'fn', l:'mod', d:' mod ' },
+  { t:'fn', l:'π', d:'π' }, { t:'fn', l:'e', d:'e' }, { t:'fn', l:'(', d:'(' },
+  { t:'fn', l:')', d:')' }, { t:'op', l:'÷', d:'/' }, { t:'op', l:'×', d:'*' },
+  { t:'num', l:'7', d:'7' }, { t:'num', l:'8', d:'8' }, { t:'num', l:'9', d:'9' },
+  { t:'op', l:'−', d:'-' }, { t:'op', l:'+', d:'+' }, { t:'fn', l:'%', d:'/100', sub:'' },
+  { t:'num', l:'4', d:'4' }, { t:'num', l:'5', d:'5' }, { t:'num', l:'6', d:'6' },
+  { t:'fn', l:'1/x', d:'1/(' }, { t:'fn', l:'⌫', d:'BACK' }, { t:'fn', l:'C', d:'CLEAR' },
+  { t:'num', l:'1', d:'1' }, { t:'num', l:'2', d:'2' }, { t:'num', l:'3', d:'3' },
+  { t:'num', l:'0', d:'0' }, { t:'num', l:'.', d:'.' }, { t:'eq', l:'=', d:'EVAL' },
+];
+
+let calcState = { expr: '', result: '', steps: '' };
+
+function renderKeypad(){
+  const keys = $('#keys');
+  if (!keys) return;
+  keys.innerHTML = KEYS.map(k=&gt;{
+    const cls = k.t === 'eq' ? 'eq' : k.t === 'op' ? 'op' : k.t === 'fn' ? 'fn' : '';
+    return `&lt;button class=&quot;key ${cls}&quot; data-d=&quot;${esc(k.d)}&quot; data-l=&quot;${esc(k.l)}&quot;&gt;${k.l}&lt;/button&gt;`;
+  }).join('');
+  $$('#keys .key').forEach(b=&gt;{
+    b.addEventListener('click', ()=&gt; handleKey(b.dataset.d));
+  });
+}
+
+function handleKey(d){
+  if (d === 'CLEAR') { calcState = { expr:'', result:'', steps:'' }; updateDisplay(); return; }
+  if (d === 'BACK') { calcState.expr = calcState.expr.slice(0, -1); updateDisplay(); return; }
+  if (d === 'EVAL') { doEval(); return; }
+  calcState.expr += d;
+  updateDisplay();
+}
+function updateDisplay(){
+  const e = $('#expr'); const r = $('#result'); if (!e) return;
+  e.textContent = calcState.expr || '';
+  r.textContent = calcState.result || '0';
+  r.classList.remove('error');
+  if (calcState.steps) $('#stepsBox').textContent = calcState.steps;
+}
+function doEval(){
+  const mode = LS.get('mode','DEG');
+  if (!calcState.expr.trim()) return;
+  try {
+    const { value, steps } = evaluate(calcState.expr, mode);
+    const formatted = fmt(value);
+    calcState.result = formatted;
+    calcState.steps = steps.map((s,i)=&gt; `Step ${i+1}: ${s}`).join('\n') + `\nFinal answer: ${formatted}`;
+    const hist = LS.get('history', []);
+    hist.unshift({ id: uid(), expr: calcState.expr, result: formatted, time: new Date().toISOString(), mode });
+    LS.set('history', hist.slice(0, 200));
+    refreshHistory();
+    updateDisplay();
+    // ===== ADMOB INTERSTITIAL TRIGGER =====
+    if (window.__showAdMaybe) window.__showAdMaybe();
+  } catch (err) {
+    calcState.result = err.message || 'Error';
+    calcState.steps = 'Error: ' + (err.message || 'Invalid expression');
+    $('#result').classList.add('error');
+    $('#result').textContent = calcState.result;
+    $('#stepsBox').textContent = calcState.steps;
+  }
+}
+function refreshHistory(){
+  const list = $('#histList'); if (!list) return;
+  const hist = LS.get('history', []);
+  if (!hist.length) { list.innerHTML = '&lt;div style=&quot;color:var(--muted);font-size:13px;padding:8px&quot;&gt;No history yet.&lt;/div&gt;'; return; }
+  list.innerHTML = hist.map(h=&gt;`
+    &lt;div class=&quot;hist-item&quot; data-id=&quot;${h.id}&quot;&gt;
+      &lt;button class=&quot;h-del&quot; data-del=&quot;${h.id}&quot; title=&quot;Delete&quot;&gt;×&lt;/button&gt;
+      &lt;div class=&quot;h-expr&quot;&gt;${esc(h.expr)}&lt;/div&gt;
+      &lt;div class=&quot;h-res&quot;&gt;= ${esc(h.result)}&lt;/div&gt;
+      &lt;div class=&quot;h-time&quot;&gt;${new Date(h.time).toLocaleString()}&lt;/div&gt;
+    &lt;/div&gt;
+  `).join('');
+  $$('#histList .hist-item').forEach(el=&gt;{
+    el.addEventListener('click', (ev)=&gt;{
+      if (ev.target.closest('[data-del]')) return;
+      calcState.expr = hist.find(h=&gt;h.id===el.dataset.id).expr;
+      updateDisplay();
+    });
+  });
+  $$('#histList [data-del]').forEach(b=&gt;{
+    b.addEventListener('click', (ev)=&gt;{
+      ev.stopPropagation();
+      const hist = LS.get('history', []).filter(h=&gt;h.id!==b.dataset.del);
+      LS.set('history', hist);
+      refreshHistory();
+    });
+  });
+}
+
+function mountCalculator(){
+  renderKeypad();
+  refreshHistory();
+  updateDisplay();
+  $$('.mode-btn').forEach(b=&gt;{
+    b.addEventListener('click', ()=&gt;{
+      LS.set('mode', b.dataset.mode);
+      $$('.mode-btn').forEach(x=&gt;x.classList.toggle('active', x.dataset.mode === b.dataset.mode));
+      $('#modeBadge').textContent = b.dataset.mode;
+    });
+  });
+  $('#clearHist')?.addEventListener('click', ()=&gt;{ LS.set('history', []); refreshHistory(); toast('History cleared'); });
+}
+
+VIEWS.fractions = () =&gt; {
+  return `
+    &lt;div class=&quot;panel&quot;&gt;
+      &lt;div class=&quot;panel-head&quot;&gt;&lt;h2&gt;Fraction Calculator&lt;/h2&gt;&lt;/div&gt;
+      &lt;div class=&quot;grid g4&quot;&gt;
+        &lt;div class=&quot;field&quot;&gt;&lt;label&gt;Numerator 1&lt;/label&gt;&lt;input id=&quot;fN1&quot; type=&quot;number&quot; value=&quot;1&quot;/&gt;&lt;/div&gt;
+        &lt;div class=&quot;field&quot;&gt;&lt;label&gt;Denominator 1&lt;/label&gt;&lt;input id=&quot;fD1&quot; type=&quot;number&quot; value=&quot;2&quot;/&gt;&lt;/div&gt;
+        &lt;div class=&quot;field&quot;&gt;&lt;label&gt;Numerator 2&lt;/label&gt;&lt;input id=&quot;fN2&quot; type=&quot;number&quot; value=&quot;1&quot;/&gt;&lt;/div&gt;
+        &lt;div class=&quot;field&quot;&gt;&lt;label&gt;Denominator 2&lt;/label&gt;&lt;input id=&quot;fD2&quot; type=&quot;number&quot; value=&quot;3&quot;/&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;grid g4&quot; style=&quot;margin-top:12px&quot;&gt;
+        &lt;button class=&quot;btn&quot; data-fop=&quot;+&quot;&gt;+&lt;/button&gt;
+        &lt;button class=&quot;btn&quot; data-fop=&quot;-&quot;&gt;−&lt;/button&gt;
+        &lt;button class=&quot;btn&quot; data-fop=&quot;*&quot;&gt;×&lt;/button&gt;
+        &lt;button class=&quot;btn&quot; data-fop=&quot;/&quot;&gt;÷&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;frac-display&quot; id=&quot;fracOut&quot;&gt;—&lt;/div&gt;
+      &lt;div class=&quot;result-box&quot; id=&quot;fracSteps&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;panel&quot;&gt;
+      &lt;div class=&quot;panel-head&quot;&gt;&lt;h2&gt;Decimal ↔ Fraction&lt;/h2&gt;&lt;/div&gt;
+      &lt;div class=&quot;grid g2&quot;&gt;
+        &lt;div class=&quot;field&quot;&gt;&lt;label&gt;Decimal → Fraction&lt;/label&gt;&lt;input id=&quot;decIn&quot; type=&quot;number&quot; step=&quot;any&quot; value=&quot;0.75&quot;/&gt;&lt;/div&gt;
+        &lt;div class=&quot;field&quot;&gt;&lt;label&gt;&amp;nbsp;&lt;/label&gt;&lt;button class=&quot;btn&quot; id=&quot;decBtn&quot;&gt;Convert&lt;/button&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;result-box&quot; id=&quot;decOut&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;grid g2&quot; style=&quot;margin-top:12px&quot;&gt;
+        &lt;div class=&quot;field&quot;&gt;&lt;label&gt;Fraction → Decimal (a/b)&lt;/label&gt;&lt;input id=&quot;fracIn&quot; value=&quot;3/4&quot;/&gt;&lt;/div&gt;
+        &lt;div class=&quot;field&quot;&gt;&lt;label&gt;&amp;nbsp;&lt;/label&gt;&lt;button class=&quot;btn&quot; id=&quot;fracBtn&quot;&gt;Convert&lt;/button&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;result-box&quot; id=&quot;fracOut2&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  `;
+};
+function mountFractions(){
+  $$('[data-fop]').forEach(b=&gt;{
+    b.addEventListener('click', ()=&gt;{
+      try {
+        const a = new Frac(+$('#fN1').value, +$('#fD1').value);
+        const c = new Frac(+$('#fN2').value, +$('#fD2').value);
+        const op = b.dataset.fop;
+        const r = op==='+' ? a.add(c) : op==='-' ? a.sub(c) : op==='*' ? a.mul(c) : a.div(c);
+        $('#fracOut').innerHTML = `&lt;div class=&quot;frac-out&quot;&gt;&lt;span&gt;${r.n}&lt;/span&gt;&lt;span class=&quot;bar&quot;&gt;&lt;/span&gt;&lt;span&gt;${r.d}&lt;/span&gt;&lt;/div&gt;`;
+        $('#fracSteps').textContent = `${a.toString()} ${op} ${c.toString()} = ${r.toString()} = ${fmt(r.toDecimal())}`;
+      } catch (e) { toast(e.message, 'err'); }
+    });
+  });
+  $('#decBtn').addEventListener('click', ()=&gt;{
+    try { const x = +$('#decIn').value; const f = decToFrac(x); $('#decOut').textContent = `${x} = ${f.toString()} ≈ ${f.n}/${f.d}`; }
+    catch (e) { toast(e.message, 'err'); }
+  });
+  $('#fracBtn').addEventListener('click', ()=&gt;{
+    try {
+      const m = String($('#fracIn').value).match(/^(-?\d+)\/(\d+)$/);
+      if (!m) throw new MathError('Enter as a/b (e.g. 3/4)');
+      const f = new Frac(BigInt(m[1]), BigInt(m[2]));
+      $('#fracOut2').textContent = `${f.toString()} = ${fmt(f.toDecimal())}`;
+    } catch (e) { toast(e.message, 'err'); }
+  });
+}
+
+VIEWS.equations = () =&gt; `
+  &lt;div class=&quot;panel&quot;&gt;
+    &lt;div class=&quot;panel-head&quot;&gt;&lt;h2&gt;Quadratic Equation — ax² + bx + c = 0&lt;/h2&gt;&lt;/div&gt;
+    &lt;div class=&quot;grid g3&quot;&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label&gt;a&lt;/label&gt;&lt;input id=&quot;qa&quot; type=&quot;number&quot; value=&quot;1&quot;/&gt;&lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label&gt;b&lt;/label&gt;&lt;input id=&quot;qb&quot; type=&quot;number&quot; value=&quot;-3&quot;/&gt;&lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label&gt;c&lt;/label&gt;&lt;input id=&quot;qc&quot; type=&quot;number&quot; value=&quot;2&quot;/&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div style=&quot;margin-top:12px&quot;&gt;&lt;button class=&quot;btn&quot; id=&quot;solveQ&quot;&gt;Solve&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;result-box&quot; id=&quot;qOut&quot;&gt;Enter coefficients and press Solve.&lt;/div&gt;
+    &lt;div class=&quot;steps hidden&quot; id=&quot;qSteps&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;panel&quot;&gt;
+    &lt;div class=&quot;panel-head&quot;&gt;&lt;h2&gt;Simultaneous Linear Equations (2 unknowns)&lt;/h2&gt;&lt;/div&gt;
+    &lt;p style=&quot;color:var(--muted);font-size:13px;margin-top:0&quot;&gt;a₁x + b₁y = c₁ &amp;nbsp;&amp;nbsp;and&amp;nbsp;&amp;nbsp; a₂x + b₂y = c₂&lt;/p&gt;
+    &lt;div class=&quot;grid g3&quot;&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label&gt;a₁&lt;/label&gt;&lt;input id=&quot;s_a1&quot; type=&quot;number&quot; value=&quot;2&quot;/&gt;&lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label&gt;b₁&lt;/label&gt;&lt;input id=&quot;s_b1&quot; type=&quot;number&quot; value=&quot;1&quot;/&gt;&lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label&gt;c₁&lt;/label&gt;&lt;input id=&quot;s_c1&quot; type=&quot;number&quot; value=&quot;5&quot;/&gt;&lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label&gt;a₂&lt;/label&gt;&lt;input id=&quot;s_a2&quot; type=&quot;number&quot; value=&quot;1&quot;/&gt;&lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label&gt;b₂&lt;/label&gt;&lt;input id=&quot;s_b2&quot; type=&quot;number&quot; value=&quot;-1&quot;/&gt;&lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label&gt;c₂&lt;/label&gt;&lt;input id=&quot;s_c2&quot; type=&quot;number&quot; value=&quot;1&quot;/&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div style=&quot;margin-top:12px&quot;&gt;&lt;button class=&quot;btn&quot; id=&quot;solveS&quot;&gt;Solve&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;result-box&quot; id=&quot;sOut&quot;&gt;Press Solve.&lt;/div&gt;
+  &lt;/div&gt;
+`;
+function mountEquations(){
+  $('#solveQ').addEventListener('click', ()=&gt;{
+    try {
+      const a = +$('#qa').value, b = +$('#qb').value, c = +$('#qc').value;
+      if (a === 0) {
+        const l = solveLinear(b,c);
+        $('#qOut').innerHTML = `&lt;span class=&quot;ok&quot;&gt;Linear equation (a=0).&lt;/span&gt;\nRoot: x = ${fmt(l.root)}`;
+        $('#qSteps').classList.add('hidden'); return;
+      }
+      const r = solveQuadratic(a,b,c);
+      $('#qOut').innerHTML = `&lt;strong&gt;Equation:&lt;/strong&gt; ${a}x² + (${b})x + (${c}) = 0
+&lt;strong&gt;Discriminant D:&lt;/strong&gt; ${fmt(r.D)}
+&lt;strong&gt;Nature of roots:&lt;/strong&gt; &lt;span class=&quot;ok&quot;&gt;${r.nature}&lt;/span&gt;
+&lt;strong&gt;Roots:&lt;/strong&gt; ${Array.isArray(r.roots) ? r.roots.map(x=&gt;`x = ${typeof x==='string' ? x : fmt(x)}`).join('\n') : ''}`;
+      $('#qSteps').classList.remove('hidden');
+      $('#qSteps').innerHTML = r.steps.map(s=&gt;`&lt;div&gt;${esc(s)}&lt;/div&gt;`).join('');
+    } catch (e) { $('#qOut').innerHTML = `&lt;span class=&quot;err&quot;&gt;${esc(e.message)}&lt;/span&gt;`; }
+  });
+  $('#solveS').addEventListener('click', ()=&gt;{
+    try {
+      const r = solve2x2(+$('#s_a1').value, +$('#s_b1').value, +$('#s_c1').value,
+                          +$('#s_a2').value, +$('#s_b2').value, +$('#s_c2').value);
+      if (r.type === 'singular') { $('#sOut').innerHTML = `&lt;span class=&quot;err&quot;&gt;${esc(r.msg)}&lt;/span&gt;`; return; }
+      $('#sOut').innerHTML = `&lt;span class=&quot;ok&quot;&gt;Determinant: ${fmt(r.det)}&lt;/span&gt;\nx = ${fmt(r.x)}\ny = ${fmt(r.y)}`;
+    } catch (e) { $('#sOut').innerHTML = `&lt;span class=&quot;err&quot;&gt;${esc(e.message)}&lt;/span&gt;`; }
+  });
+}
+
+VIEWS.stats = () =&gt; `
+  &lt;div class=&quot;panel&quot;&gt;
+    &lt;div class=&quot;panel-head&quot;&gt;&lt;h2&gt;Statistics Calculator&lt;/h2&gt;&lt;/div&gt;
+    &lt;div class=&quot;field&quot;&gt;&lt;label&gt;Enter numbers (comma-separated)&lt;/label&gt;&lt;textarea id=&quot;statIn&quot; rows=&quot;3&quot;&gt;12, 15, 12, 18, 20, 15, 12&lt;/textarea&gt;&lt;/div&gt;
+    &lt;div style=&quot;margin-top:12px&quot;&gt;&lt;button class=&quot;btn&quot; id=&quot;statCalc&quot;&gt;Calculate&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;result-box&quot; id=&quot;statOut&quot;&gt;Press Calculate.&lt;/div&gt;
+  &lt;/div&gt;
+`;
+function mountStats(){
+  $('#statCalc').addEventListener('click', ()=&gt;{
+    try {
+      const nums = $('#statIn').value.split(/[\s,;]+/).filter(Boolean).map(x=&gt;{
+        const n = parseFloat(x);
+        if (!isFinite(n)) throw new MathError('Invalid number: ' + x);
+        return n;
+      });
+      if (!nums.length) throw new MathError('Enter at least one number');
+      const s = computeStats(nums);
+      $('#statOut').innerHTML = `
+&lt;strong&gt;n&lt;/strong&gt; = ${s.n}
+&lt;strong&gt;Sum&lt;/strong&gt; = ${fmt(s.sum)}
+&lt;strong&gt;Mean&lt;/strong&gt; = ${fmt(s.mean)}
+&lt;strong&gt;Median&lt;/strong&gt; = ${fmt(s.median)}
+&lt;strong&gt;Mode&lt;/strong&gt; = ${s.modes.join(', ')} (appears ${s.maxFreq}×)
+&lt;strong&gt;Range&lt;/strong&gt; = ${fmt(s.range)}
+&lt;strong&gt;Population variance&lt;/strong&gt; = ${fmt(s.varPop)}
+&lt;strong&gt;Population SD&lt;/strong&gt; = ${fmt(s.sdPop)}
+&lt;strong&gt;Sample variance&lt;/strong&gt; = ${isFinite(s.varSam) ? fmt(s.varSam) : 'n/a (n=1)'}
+&lt;strong&gt;Sample SD&lt;/strong&gt; = ${isFinite(s.sdSam) ? fmt(s.sdSam) : 'n/a (n=1)'}`;
+    } catch (e) { $('#statOut').innerHTML = `&lt;span class=&quot;err&quot;&gt;${esc(e.message)}&lt;/span&gt;`; }
+  });
+}
+
+VIEWS.matrices = () =&gt; `
+  &lt;div class=&quot;panel&quot;&gt;
+    &lt;div class=&quot;panel-head&quot;&gt;&lt;h2&gt;Matrix Calculator&lt;/h2&gt;&lt;/div&gt;
+    &lt;div class=&quot;grid g2&quot;&gt;
+      &lt;div&gt;
+        &lt;h3&gt;Matrix A&lt;/h3&gt;
+        &lt;div class=&quot;matrix&quot; id=&quot;matA&quot; style=&quot;grid-template-columns:repeat(3,1fr)&quot;&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;h3&gt;Matrix B&lt;/h3&gt;
+        &lt;div class=&quot;matrix&quot; id=&quot;matB&quot; style=&quot;grid-template-columns:repeat(3,1fr)&quot;&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;grid g4&quot; style=&quot;margin-top:14px&quot;&gt;
+      &lt;button class=&quot;btn&quot; data-mop=&quot;add&quot;&gt;A + B&lt;/button&gt;
+      &lt;button class=&quot;btn&quot; data-mop=&quot;sub&quot;&gt;A − B&lt;/button&gt;
+      &lt;button class=&quot;btn&quot; data-mop=&quot;mul&quot;&gt;A × B&lt;/button&gt;
+      &lt;button class=&quot;btn&quot; data-mop=&quot;detA&quot;&gt;det(A)&lt;/button&gt;
+      &lt;button class=&quot;btn&quot; data-mop=&quot;detB&quot;&gt;det(B)&lt;/button&gt;
+      &lt;button class=&quot;btn&quot; data-mop=&quot;trA&quot;&gt;Aᵀ&lt;/button&gt;
+      &lt;button class=&quot;btn&quot; data-mop=&quot;trB&quot;&gt;Bᵀ&lt;/button&gt;
+      &lt;button class=&quot;btn&quot; data-mop=&quot;invA&quot;&gt;A⁻¹&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;result-box&quot; id=&quot;matOut&quot;&gt;Enter values and choose an operation.&lt;/div&gt;
+  &lt;/div&gt;
+`;
+function readMatrix(sel, size){
+  const inputs = $$(sel+' input');
+  const A = [];
+  for (let i=0;i&lt;size;i++){ const row=[]; for(let j=0;j&lt;size;j++){ row.push(parseFloat(inputs[i*size+j].value) || 0); } A.push(row); }
+  return A;
+}
+function renderMatrixInputs(sel, size, initial){
+  const el = $(sel); el.innerHTML = '';
+  el.style.gridTemplateColumns = `repeat(${size},1fr)`;
+  for (let i=0;i&lt;size;i++) for (let j=0;j&lt;size;j++){
+    const inp = document.createElement('input');
+    inp.type = 'number'; inp.value = initial?.[i]?.[j] ?? (i===j?1:0);
+    el.appendChild(inp);
+  }
+}
+function fmtMatrix(M){ return M.map(row=&gt;row.map(x=&gt;fmt(x).padStart(8)).join('  ')).join('\n'); }
+function mountMatrices(){
+  const defA = [[2,1,0],[1,3,1],[0,1,2]];
+  const defB = [[1,0,2],[0,1,0],[3,0,1]];
+  renderMatrixInputs('#matA', 3, defA);
+  renderMatrixInputs('#matB', 3, defB);
+  $$('[data-mop]').forEach(b=&gt;{
+    b.addEventListener('click', ()=&gt;{
+      try {
+        const A = readMatrix('#matA', 3), B = readMatrix('#matB', 3);
+        let out = '';
+        switch (b.dataset.mop) {
+          case 'add': out = fmtMatrix(matAdd(A,B,'+')); break;
+          case 'sub': out = fmtMatrix(matAdd(A,B,'-')); break;
+          case 'mul': out = fmtMatrix(matMul(A,B)); break;
+          case 'detA': out = `det(A) = ${fmt(matDet(A))}`; break;
+          case 'detB': out = `det(B) = ${fmt(matDet(B))}`; break;
+          case 'trA': out = fmtMatrix(matTranspose(A)); break;
+          case 'trB': out = fmtMatrix(matTranspose(B)); break;
+          case 'invA': out = fmtMatrix(matInverse(A)); break;
+        }
+        $('#matOut').textContent = out;
+      } catch (e) { $('#matOut').textContent = 'Error: ' + e.message; }
+    });
+  });
+}
+
+VIEWS.complex = () =&gt; `
+  &lt;div class=&quot;panel&quot;&gt;
+    &lt;div class=&quot;panel-head&quot;&gt;&lt;h2&gt;Complex Number Calculator&lt;/h2&gt;&lt;/div&gt;
+    &lt;div class=&quot;grid g2&quot;&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label&gt;z₁ (e.g. 3+4i)&lt;/label&gt;&lt;input id=&quot;z1&quot; value=&quot;3+4i&quot;/&gt;&lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label&gt;z₂ (e.g. 1-2i)&lt;/label&gt;&lt;input id=&quot;z2&quot; value=&quot;1-2i&quot;/&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;grid g4&quot; style=&quot;margin-top:12px&quot;&gt;
+      &lt;button class=&quot;btn&quot; data-cop=&quot;add&quot;&gt;z₁ + z₂&lt;/button&gt;
+      &lt;button class=&quot;btn&quot; data-cop=&quot;sub&quot;&gt;z₁ − z₂&lt;/button&gt;
+      &lt;button class=&quot;btn&quot; data-cop=&quot;mul&quot;&gt;z₁ × z₂&lt;/button&gt;
+      &lt;button class=&quot;btn&quot; data-cop=&quot;div&quot;&gt;z₁ ÷ z₂&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;result-box&quot; id=&quot;cOut&quot;&gt;Choose an operation.&lt;/div&gt;
+    &lt;h3 style=&quot;margin-top:20px&quot;&gt;Single-operand&lt;/h3&gt;
+    &lt;div class=&quot;grid g3&quot;&gt;
+      &lt;button class=&quot;btn&quot; data-cop=&quot;conj&quot;&gt;conj(z₁)&lt;/button&gt;
+      &lt;button class=&quot;btn&quot; data-cop=&quot;mag&quot;&gt;|z₁|&lt;/button&gt;
+      &lt;button class=&quot;btn&quot; data-cop=&quot;arg&quot;&gt;arg(z₁)&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+`;
+function mountComplex(){
+  $$('[data-cop]').forEach(b=&gt;{
+    b.addEventListener('click', ()=&gt;{
+      try {
+        const z1 = parseComplex($('#z1').value);
+        const z2 = parseComplex($('#z2').value);
+        const op = b.dataset.cop;
+        let out = '';
+        if (op === 'add') out = z1.add(z2).toString();
+        else if (op === 'sub') out = z1.sub(z2).toString();
+        else if (op === 'mul') out = z1.mul(z2).toString();
+        else if (op === 'div') out = z1.div(z2).toString();
+        else if (op === 'conj') out = z1.conj().toString();
+        else if (op === 'mag') out = fmt(z1.mag());
+        else if (op === 'arg') out = fmt(z1.arg()) + ' rad';
+        $('#cOut').textContent = out;
+      } catch (e) { $('#cOut').innerHTML = `&lt;span class=&quot;err&quot;&gt;${esc(e.message)}&lt;/span&gt;`; }
+    });
+  });
+}
+
+VIEWS.physics = () =&gt; `
+  &lt;div class=&quot;panel&quot;&gt;
+    &lt;div class=&quot;panel-head&quot;&gt;&lt;h2&gt;Physics Formulas&lt;/h2&gt;&lt;/div&gt;
+    &lt;div class=&quot;grid g2&quot; id=&quot;physGrid&quot;&gt;
+      ${PHYSICS.map(f=&gt;`
+        &lt;div class=&quot;card&quot; style=&quot;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px&quot;&gt;
+          &lt;h3&gt;${esc(f.label)}&lt;/h3&gt;
+          &lt;p style=&quot;color:var(--muted);font-size:13px;margin:0 0 10px;font-family:monospace&quot;&gt;${esc(f.formula)}&lt;/p&gt;
+          ${f.inputs.map(inp=&gt;`
+            &lt;div class=&quot;field&quot; style=&quot;margin-bottom:8px&quot;&gt;
+              &lt;label&gt;${esc(inp.label)} (${esc(inp.unit)})&lt;/label&gt;
+              &lt;input type=&quot;number&quot; step=&quot;any&quot; data-phys=&quot;${f.id}&quot; data-key=&quot;${inp.key}&quot; value=&quot;${inp.def ?? ''}&quot; placeholder=&quot;Enter ${esc(inp.label.toLowerCase())}&quot;/&gt;
+            &lt;/div&gt;
+          `).join('')}
+          &lt;button class=&quot;btn sm&quot; data-phys-calc=&quot;${f.id}&quot;&gt;Calculate&lt;/button&gt;
+          &lt;div class=&quot;result-box&quot; data-phys-out=&quot;${f.id}&quot; style=&quot;margin-top:8px;min-height:32px&quot;&gt;—&lt;/div&gt;
+        &lt;/div&gt;
+      `).join('')}
+    &lt;/div&gt;
+  &lt;/div&gt;
+`;
+function mountPhysics(){
+  $$('[data-phys-calc]').forEach(b=&gt;{
+    b.addEventListener('click', ()=&gt;{
+      const id = b.dataset.physCalc;
+      const f = PHYSICS.find(x=&gt;x.id===id);
+      try {
+        const vals = {};
+        f.inputs.forEach(inp=&gt;{
+          const input = $(`[data-phys=&quot;${id}&quot;][data-key=&quot;${inp.key}&quot;]`);
+          const v = parseFloat(input.value);
+          if (isNaN(v)) throw new MathError('Enter a value for ' + inp.label);
+          vals[inp.key] = v;
+        });
+        const res = f.calc(vals);
+        if (!isFinite(res)) throw new MathError('Result is not finite');
+        const subbed = f.formula.replace(/=.*$/, '=') + ' ' + Object.entries(vals).map(([k,v])=&gt;`${k}=${v}`).join(', ');
+        $(`[data-phys-out=&quot;${id}&quot;]`).innerHTML = `${esc(f.formula)}\nSubstituted: ${esc(subbed)}\n&lt;span class=&quot;ok&quot;&gt;Result: ${fmt(res)} ${f.unit}&lt;/span&gt;`;
+      } catch (e) {
+        $(`[data-phys-out=&quot;${id}&quot;]`).innerHTML = `&lt;span class=&quot;err&quot;&gt;${esc(e.message)}&lt;/span&gt;`;
+      }
+    });
+  });
+}
+
+VIEWS.chemistry = () =&gt; `
+  &lt;div class=&quot;panel&quot;&gt;
+    &lt;div class=&quot;panel-head&quot;&gt;&lt;h2&gt;Molar Mass Calculator&lt;/h2&gt;&lt;/div&gt;
+    &lt;div class=&quot;field&quot;&gt;&lt;label&gt;Chemical formula (e.g. H2O, CO2, NaCl, H2SO4, Ca(OH)2)&lt;/label&gt;
+      &lt;input id=&quot;formulaIn&quot; value=&quot;H2O&quot;/&gt;&lt;/div&gt;
+    &lt;div style=&quot;margin-top:10px&quot;&gt;&lt;button class=&quot;btn&quot; id=&quot;calcMM&quot;&gt;Calculate Molar Mass&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;result-box&quot; id=&quot;mmOut&quot;&gt;Enter a formula.&lt;/div&gt;
+    &lt;div style=&quot;margin-top:14px&quot;&gt;
+      &lt;h3&gt;Elements (click to append)&lt;/h3&gt;
+      &lt;div class=&quot;elem-list&quot; id=&quot;elemList&quot;&gt;
+        ${ELEMENTS_LIST.map(e=&gt;`&lt;button class=&quot;elem-btn&quot; data-sym=&quot;${e.sym}&quot;&gt;&lt;strong&gt;${e.sym}&lt;/strong&gt;${e.mass}&lt;/button&gt;`).join('')}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;panel&quot;&gt;
+    &lt;div class=&quot;panel-head&quot;&gt;&lt;h2&gt;Mole Calculator&lt;/h2&gt;&lt;/div&gt;
+    &lt;p style=&quot;color:var(--muted);font-size:13px;margin-top:0&quot;&gt;n = m / M&lt;/p&gt;
+    &lt;div class=&quot;grid g2&quot;&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label&gt;Mass (g)&lt;/label&gt;&lt;input id=&quot;molMass&quot; type=&quot;number&quot; step=&quot;any&quot; value=&quot;18&quot;/&gt;&lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label&gt;Molar mass (g/mol)&lt;/label&gt;&lt;input id=&quot;molM&quot; type=&quot;number&quot; step=&quot;any&quot; value=&quot;18&quot;/&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div style=&quot;margin-top:10px&quot;&gt;&lt;button class=&quot;btn&quot; id=&quot;calcMol&quot;&gt;Calculate moles&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;result-box&quot; id=&quot;molOut&quot;&gt;—&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;panel&quot;&gt;
+    &lt;div class=&quot;panel-head&quot;&gt;&lt;h2&gt;Molarity Calculator&lt;/h2&gt;&lt;/div&gt;
+    &lt;p style=&quot;color:var(--muted);font-size:13px;margin-top:0&quot;&gt;C = n / V&lt;/p&gt;
+    &lt;div class=&quot;grid g2&quot;&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label&gt;Moles (mol)&lt;/label&gt;&lt;input id=&quot;marN&quot; type=&quot;number&quot; step=&quot;any&quot; value=&quot;0.5&quot;/&gt;&lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label&gt;Volume (L)&lt;/label&gt;&lt;input id=&quot;marV&quot; type=&quot;number&quot; step=&quot;any&quot; value=&quot;1&quot;/&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div style=&quot;margin-top:10px&quot;&gt;&lt;button class=&quot;btn&quot; id=&quot;calcMar&quot;&gt;Calculate Molarity&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;result-box&quot; id=&quot;marOut&quot;&gt;—&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;panel&quot;&gt;
+    &lt;div class=&quot;panel-head&quot;&gt;&lt;h2&gt;Dilution Calculator — C₁V₁ = C₂V₂&lt;/h2&gt;&lt;/div&gt;
+    &lt;div class=&quot;grid g4&quot;&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label&gt;C₁&lt;/label&gt;&lt;input id=&quot;dC1&quot; type=&quot;number&quot; step=&quot;any&quot; value=&quot;1&quot;/&gt;&lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label&gt;V₁&lt;/label&gt;&lt;input id=&quot;dV1&quot; type=&quot;number&quot; step=&quot;any&quot; value=&quot;0.1&quot;/&gt;&lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label&gt;C₂&lt;/label&gt;&lt;input id=&quot;dC2&quot; type=&quot;number&quot; step=&quot;any&quot; value=&quot;0.1&quot;/&gt;&lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label&gt;V₂ (solve for)&lt;/label&gt;&lt;input id=&quot;dV2&quot; type=&quot;number&quot; step=&quot;any&quot; value=&quot;1&quot;/&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div style=&quot;margin-top:10px&quot;&gt;&lt;button class=&quot;btn&quot; id=&quot;calcDil&quot;&gt;Solve for missing (leave one blank)&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;result-box&quot; id=&quot;dilOut&quot;&gt;—&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;panel&quot;&gt;
+    &lt;div class=&quot;panel-head&quot;&gt;&lt;h2&gt;Ideal Gas Law — PV = nRT&lt;/h2&gt;&lt;/div&gt;
+    &lt;div class=&quot;grid g2&quot;&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label&gt;Pressure P (Pa)&lt;/label&gt;&lt;input id=&quot;gP&quot; type=&quot;number&quot; step=&quot;any&quot; value=&quot;101325&quot;/&gt;&lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label&gt;Volume V (m³)&lt;/label&gt;&lt;input id=&quot;gV&quot; type=&quot;number&quot; step=&quot;any&quot; value=&quot;0.0224&quot;/&gt;&lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label&gt;Temperature T (K)&lt;/label&gt;&lt;input id=&quot;gT&quot; type=&quot;number&quot; step=&quot;any&quot; value=&quot;273.15&quot;/&gt;&lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;&lt;label&gt;R (J·mol⁻¹·K⁻¹)&lt;/label&gt;&lt;input id=&quot;gR&quot; type=&quot;number&quot; step=&quot;any&quot; value=&quot;8.314&quot; disabled/&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div style=&quot;margin-top:10px&quot;&gt;&lt;button class=&quot;btn&quot; id=&quot;calcGas&quot;&gt;Solve for n&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;result-box&quot; id=&quot;gasOut&quot;&gt;—&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;panel&quot;&gt;
+    &lt;div class=&quot;panel-head&quot;&gt;&lt;h2&gt;Percentage Composition&lt;/h2&gt;&lt;/div&gt;
+    &lt;div class=&quot;field&quot;&gt;&lt;label&gt;Formula&lt;/label&gt;&lt;input id=&quot;pcFormula&quot; value=&quot;H2O&quot;/&gt;&lt;/div&gt;
+    &lt;div style=&quot;margin-top:10px&quot;&gt;&lt;button class=&quot;btn&quot; id=&quot;calcPC&quot;&gt;Calculate&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;result-box&quot; id=&quot;pcOut&quot;&gt;—&lt;/div&gt;
+  &lt;/div&gt;
+`;
+function mountChemistry(){
+  $('#calcMM').addEventListener('click', ()=&gt;{
+    try {
+      const r = molarMass($('#formulaIn').value.trim());
+      $('#mmOut').innerHTML = `&lt;strong&gt;Formula:&lt;/strong&gt; ${esc($('#formulaIn').value)}
+&lt;strong&gt;Molar mass:&lt;/strong&gt; &lt;span class=&quot;ok&quot;&gt;${fmt(r.total)} g/mol&lt;/span&gt;
+${r.parts.map(p=&gt;`  ${p.sym} × ${p.n} = ${fmt(p.sub)} g/mol`).join('\n')}`;
+    } catch (e) { $('#mmOut').innerHTML = `&lt;span class=&quot;err&quot;&gt;${esc(e.message)}&lt;/span&gt;`; }
+  });
+  $$('#elemList .elem-btn').forEach(b=&gt;{
+    b.addEventListener('click', ()=&gt;{ $('#formulaIn').value += b.dataset.sym; });
+  });
+  $('#calcMol').addEventListener('click', ()=&gt;{
+    try {
+      const m = +$('#molMass').value, M = +$('#molM').value;
+      if (M === 0) throw new MathError('Molar mass cannot be zero');
+      $('#molOut').innerHTML = `n = m / M = ${m} / ${M} = &lt;span class=&quot;ok&quot;&gt;${fmt(m/M)} mol&lt;/span&gt;`;
+    } catch (e) { $('#molOut').innerHTML = `&lt;span class=&quot;err&quot;&gt;${esc(e.message)}&lt;/span&gt;`; }
+  });
+  $('#calcMar').addEventListener('click', ()=&gt;{
+    try {
+      const n = +$('#marN').value, V = +$('#marV').value;
+      if (V === 0) throw new MathError('Volume cannot be zero');
+      $('#marOut').innerHTML = `C = n / V = ${n} / ${V} = &lt;span class=&quot;ok&quot;&gt;${fmt(n/V)} mol/L&lt;/span&gt;`;
+    } catch (e) { $('#marOut').innerHTML = `&lt;span class=&quot;err&quot;&gt;${esc(e.message)}&lt;/span&gt;`; }
+  });
+  $('#calcDil').addEventListener('click', ()=&gt;{
+    try {
+      const C1 = $('#dC1').value === '' ? null : +$('#dC1').value;
+      const V1 = $('#dV1').value === '' ? null : +$('#dV1').value;
+      const C2 = $('#dC2').value === '' ? null : +$('#dC2').value;
+      const V2 = $('#dV2').value === '' ? null : +$('#dV2').value;
+      const known = [C1,V1,C2,V2].filter(v=&gt;v!==null).length;
+      if (known !== 3) throw new MathError('Leave exactly one field blank to solve for it');
+      let result;
+      if (C1 === null) result = { label:'C₁', value: (C2*V2)/V1 };
+      else if (V1 === null) result = { label:'V₁', value: (C2*V2)/C1 };
+      else if (C2 === null) result = { label:'C₂', value: (C1*V1)/V2 };
+      else result = { label:'V₂', value: (C1*V1)/C2 };
+      $('#dilOut').innerHTML = `${esc(result.label)} = &lt;span class=&quot;ok&quot;&gt;${fmt(result.value)}&lt;/span&gt;`;
+    } catch (e) { $('#dilOut').innerHTML = `&lt;span class=&quot;err&quot;&gt;${esc(e.message)}&lt;/span&gt;`; }
+  });
+  $('#calcGas').addEventListener('click', ()=&gt;{
+    try {
+      const P = +$('#gP').value, V = +$('#gV').value, T = +$('#gT').value, R = 8.314;
+      if (P === 0 || T === 0) throw new MathError('Pressure and temperature must be nonzero');
+      $('#gasOut').innerHTML = `n = PV / RT = (${P}×${V}) / (${R}×${T}) = &lt;span class=&quot;ok&quot;&gt;${fmt((P*V)/(R*T))} mol&lt;/span&gt;`;
+    } catch (e) { $('#gasOut').innerHTML = `&lt;span class=&quot;err&quot;&gt;${esc(e.message)}&lt;/span&gt;`; }
+  });
+  $('#calcPC').addEventListener('click', ()=&gt;{
+    try {
+      const r = molarMass($('#pcFormula').value.trim());
+      const rows = r.parts.map(p=&gt; `  ${p.sym}: (${fmt(p.sub)} / ${fmt(r.total)}) × 100 = &lt;span class=&quot;ok&quot;&gt;${fmt((p.sub/r.total)*100)}%&lt;/span&gt;`).join('\n');
+      $('#pcOut').innerHTML = `Molar mass = ${fmt(r.total)} g/mol\n${rows}`;
+    } catch (e) { $('#pcOut').innerHTML = `&lt;span class=&quot;err&quot;&gt;${esc(e.message)}&lt;/span&gt;`; }
+  });
+}
+
+VIEWS.converter = () =&gt; {
+  const cats = Object.keys(UNITS);
+  return `
+    &lt;div class=&quot;panel&quot;&gt;
+      &lt;div class=&quot;panel-head&quot;&gt;&lt;h2&gt;Unit Converter&lt;/h2&gt;&lt;/div&gt;
+      &lt;div class=&quot;grid g3&quot;&gt;
+        &lt;div class=&quot;field&quot;&gt;&lt;label&gt;Category&lt;/label&gt;
+          &lt;select id=&quot;uCat&quot;&gt;${cats.map(c=&gt;`&lt;option&gt;${c}&lt;/option&gt;`).join('')}&lt;/select&gt;&lt;/div&gt;
+        &lt;div class=&quot;field&quot;&gt;&lt;label&gt;From&lt;/label&gt;&lt;select id=&quot;uFrom&quot;&gt;&lt;/select&gt;&lt;/div&gt;
+        &lt;div class=&quot;field&quot;&gt;&lt;label&gt;To&lt;/label&gt;&lt;select id=&quot;uTo&quot;&gt;&lt;/select&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;grid g2&quot; style=&quot;margin-top:12px&quot;&gt;
+        &lt;div class=&quot;field&quot;&gt;&lt;label&gt;Value&lt;/label&gt;&lt;input id=&quot;uVal&quot; type=&quot;number&quot; step=&quot;any&quot; value=&quot;1&quot;/&gt;&lt;/div&gt;
+        &lt;div class=&quot;field&quot;&gt;&lt;label&gt;&amp;nbsp;&lt;/label&gt;&lt;button class=&quot;btn&quot; id=&quot;uGo&quot;&gt;Convert&lt;/button&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;result-box&quot; id=&quot;uOut&quot;&gt;—&lt;/div&gt;
+    &lt;/div&gt;
+  `;
+};
+function mountConverter(){
+  function refreshUnits(){
+    const cat = $('#uCat').value;
+    const units = cat === 'Temperature'
+      ? { C:{label:'Celsius'}, F:{label:'Fahrenheit'}, K:{label:'Kelvin'} }
+      : UNITS[cat];
+    const opts = Object.entries(units).map(([k,v])=&gt;`&lt;option value=&quot;${k}&quot;&gt;${v.label}&lt;/option&gt;`).join('');
+    $('#uFrom').innerHTML = opts;
+    $('#uTo').innerHTML = opts;
+    if ($('#uTo').options.length &gt; 1) $('#uTo').selectedIndex = 1;
+  }
+  $('#uCat').addEventListener('change', refreshUnits);
+  refreshUnits();
+  $('#uGo').addEventListener('click', ()=&gt;{
+    try {
+      const cat = $('#uCat').value;
+      const from = $('#uFrom').value, to = $('#uTo').value;
+      const v = +$('#uVal').value;
+      const res = convertUnit(cat, from, to, v);
+      $('#uOut').innerHTML = `&lt;span class=&quot;ok&quot;&gt;${fmt(v)} ${from} = ${fmt(res)} ${to}&lt;/span&gt;`;
+    } catch (e) { $('#uOut').innerHTML = `&lt;span class=&quot;err&quot;&gt;${esc(e.message)}&lt;/span&gt;`; }
+  });
+}
+
+let graphState = {
+  fns: [ { expr:'x^2', color:'#3B82F6' }, { expr:'sin(x)', color:'#F5C451' } ],
+  range: { ...GRAPH_DEFAULTS },
+};
+VIEWS.graphing = () =&gt; `
+  &lt;div class=&quot;panel&quot;&gt;
+    &lt;div class=&quot;panel-head&quot;&gt;&lt;h2&gt;Graphing Calculator&lt;/h2&gt;&lt;/div&gt;
+    &lt;div class=&quot;grid g2&quot;&gt;
+      &lt;div&gt;
+        &lt;h3&gt;Functions&lt;/h3&gt;
+        &lt;div class=&quot;fn-inputs&quot; id=&quot;fnInputs&quot;&gt;&lt;/div&gt;
+        &lt;div style=&quot;margin-top:10px&quot;&gt;&lt;button class=&quot;btn ghost sm&quot; id=&quot;addFn&quot;&gt;+ Add function&lt;/button&gt;&lt;/div&gt;
+        &lt;div class=&quot;graph-controls&quot; style=&quot;margin-top:12px&quot;&gt;
+          &lt;button data-z=&quot;in&quot;&gt;Zoom in&lt;/button&gt;
+          &lt;button data-z=&quot;out&quot;&gt;Zoom out&lt;/button&gt;
+          &lt;button data-z=&quot;reset&quot;&gt;Reset&lt;/button&gt;
+          &lt;button data-z=&quot;left&quot;&gt;←&lt;/button&gt;
+          &lt;button data-z=&quot;right&quot;&gt;→&lt;/button&gt;
+          &lt;button data-z=&quot;up&quot;&gt;↑&lt;/button&gt;
+          &lt;button data-z=&quot;down&quot;&gt;↓&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;h3&gt;Plot&lt;/h3&gt;
+        &lt;div class=&quot;graph-wrap&quot; id=&quot;graphWrap&quot;&gt;&lt;/div&gt;
+        &lt;small style=&quot;display:block;margin-top:6px&quot;&gt;Use x as the variable. Example: x^2, sin(x), 2*x+3.&lt;/small&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+`;
+function mountGraphing(){
+  function renderFnInputs(){
+    const box = $('#fnInputs');
+    box.innerHTML = graphState.fns.map((f,i)=&gt;`
+      &lt;div class=&quot;fn-row&quot;&gt;
+        &lt;input type=&quot;color&quot; value=&quot;${f.color}&quot; data-fn-color=&quot;${i}&quot;/&gt;
+        &lt;input type=&quot;text&quot; value=&quot;${esc(f.expr)}&quot; data-fn-expr=&quot;${i}&quot; placeholder=&quot;e.g. sin(x)&quot;/&gt;
+        &lt;button class=&quot;btn danger sm&quot; data-fn-del=&quot;${i}&quot;&gt;×&lt;/button&gt;
+      &lt;/div&gt;
+    `).join('');
+    $$('[data-fn-expr]').forEach(inp=&gt;{
+      inp.addEventListener('input', ()=&gt;{ graphState.fns[+inp.dataset.fnExpr].expr = inp.value; draw(); });
+    });
+    $$('[data-fn-color]').forEach(inp=&gt;{
+      inp.addEventListener('input', ()=&gt;{ graphState.fns[+inp.dataset.fnColor].color = inp.value; draw(); });
+    });
+    $$('[data-fn-del]').forEach(b=&gt;{
+      b.addEventListener('click', ()=&gt;{ graphState.fns.splice(+b.dataset.fnDel,1); renderFnInputs(); draw(); });
+    });
+  }
+  function draw(){
+    const compiled = graphState.fns.map(f=&gt;{
+      try { return { ...f, fn: compileFunction(f.expr) }; }
+      catch (e) { return { ...f, fn: ()=&gt;NaN }; }
+    });
+    renderGraphSVG($('#graphWrap'), compiled, graphState.range);
+  }
+  $('#addFn').addEventListener('click', ()=&gt;{
+    graphState.fns.push({ expr:'', color:['#10B981','#F87171','#A78BFA','#F472B6','#FBBF24'][graphState.fns.length % 5] });
+    renderFnInputs(); draw();
+  });
+  $$('[data-z]').forEach(b=&gt;{
+    b.addEventListener('click', ()=&gt;{
+      const r = graphState.range;
+      const cx = (r.xmin + r.xmax)/2, cy = (r.ymin + r.ymax)/2;
+      const w = r.xmax - r.xmin, h = r.ymax - r.ymin;
+      if (b.dataset.z === 'in') { r.xmin = cx - w/4; r.xmax = cx + w/4; r.ymin = cy - h/4; r.ymax = cy + h/4; }
+      else if (b.dataset.z === 'out') { r.xmin = cx - w; r.xmax = cx + w; r.ymin = cy - h; r.ymax = cy + h; }
+      else if (b.dataset.z === 'reset') Object.assign(r, GRAPH_DEFAULTS);
+      else if (b.dataset.z === 'left') { const s = w*0.2; r.xmin -= s; r.xmax -= s; }
+      else if (b.dataset.z === 'right') { const s = w*0.2; r.xmin += s; r.xmax += s; }
+      else if (b.dataset.z === 'up') { const s = h*0.2; r.ymin += s; r.ymax += s; }
+      else if (b.dataset.z === 'down') { const s = h*0.2; r.ymin -= s; r.ymax -= s; }
+      draw();
+    });
+  });
+  renderFnInputs(); draw();
+}
+
+VIEWS.history = () =&gt; `
+  &lt;div class=&quot;panel&quot;&gt;
+    &lt;div class=&quot;panel-head&quot;&gt;&lt;h2&gt;Calculation History&lt;/h2&gt;
+      &lt;button class=&quot;btn ghost sm&quot; id=&quot;clearHistAll&quot;&gt;Clear All&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;history-list&quot; id=&quot;histList&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+`;
+function mountHistory(){
+  refreshHistory();
+  $('#clearHistAll')?.addEventListener('click', ()=&gt;{ LS.set('history', []); refreshHistory(); toast('History cleared'); });
+}
+
+VIEWS.settings = () =&gt; `
+  &lt;div class=&quot;panel&quot;&gt;
+    &lt;div class=&quot;panel-head&quot;&gt;&lt;h2&gt;Settings&lt;/h2&gt;&lt;/div&gt;
+    &lt;div class=&quot;grid g2&quot;&gt;
+      &lt;div&gt;
+        &lt;h3&gt;Angle Mode&lt;/h3&gt;
+        &lt;div class=&quot;mode-row&quot; id=&quot;setModeRow&quot;&gt;
+          ${['DEG','RAD','GRAD'].map(m=&gt;`&lt;button class=&quot;mode-btn ${LS.get('mode','DEG')===m?'active':''}&quot; data-mode=&quot;${m}&quot;&gt;${m}&lt;/button&gt;`).join('')}
+        &lt;/div&gt;
+        &lt;p style=&quot;color:var(--muted);font-size:13px&quot;&gt;Trigonometric functions use this mode.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;h3&gt;Theme&lt;/h3&gt;
+        &lt;div class=&quot;toggle-row&quot;&gt;
+          &lt;button class=&quot;toggle-btn ${document.documentElement.dataset.theme==='dark'?'active':''}&quot; data-theme=&quot;dark&quot;&gt;Dark&lt;/button&gt;
+          &lt;button class=&quot;toggle-btn ${document.documentElement.dataset.theme==='light'?'active':''}&quot; data-theme=&quot;light&quot;&gt;Light&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;h3 style=&quot;margin-top:24px&quot;&gt;About&lt;/h3&gt;
+    &lt;p style=&quot;color:var(--muted);font-size:14px&quot;&gt;Calcora — Advanced scientific calculator. All calculations run offline in your browser. History is stored locally on this device only. No data is sent anywhere.&lt;/p&gt;
+  &lt;/div&gt;
+`;
+function mountSettings(){
+  $$('#setModeRow .mode-btn').forEach(b=&gt;{
+    b.addEventListener('click', ()=&gt;{
+      LS.set('mode', b.dataset.mode);
+      $$('#setModeRow .mode-btn').forEach(x=&gt;x.classList.toggle('active', x.dataset.mode === b.dataset.mode));
+    });
+  });
+  $$('[data-theme]').forEach(b=&gt;{
+    b.addEventListener('click', ()=&gt;{
+      document.documentElement.dataset.theme = b.dataset.theme;
+      LS.set('theme', b.dataset.theme);
+      $$('[data-theme]').forEach(x=&gt;x.classList.toggle('active', x.dataset.theme === b.dataset.theme));
+    });
+  });
+}
+
+/* ---------- 13. Boot ---------- */
+const TABS = [
+  { id:'calculator', label:'Calculator', icon:'⌨' },
+  { id:'equations',  label:'Equations',  icon:'Σ' },
+  { id:'stats',      label:'Statistics', icon:'📊' },
+  { id:'matrices',   label:'Matrices',   icon:'▦' },
+  { id:'graphing',   label:'Graphing',   icon:'📈' },
+  { id:'physics',    label:'Physics',    icon:'⚛' },
+  { id:'chemistry',  label:'Chemistry',  icon:'⚗' },
+  { id:'converter',  label:'Converter',  icon:'⇄' },
+  { id:'fractions',  label:'Fractions',  icon:'½' },
+  { id:'complex',    label:'Complex',    icon:'ℂ' },
+  { id:'history',    label:'History',    icon:'↺' },
+  { id:'settings',   label:'Settings',   icon:'⚙' },
+];
+let activeTab = 'calculator';
+
+function renderTabs(){
+  $('#tabs').innerHTML = TABS.map(t=&gt;
+    `&lt;button class=&quot;tab ${t.id===activeTab?'active':''}&quot; data-tab=&quot;${t.id}&quot;&gt;
+       &lt;span style=&quot;font-size:14px&quot;&gt;${t.icon}&lt;/span&gt;${t.label}
+     &lt;/button&gt;`).join('');
+  $$('.tab').forEach(b=&gt; b.addEventListener('click', ()=&gt; goTab(b.dataset.tab)));
+}
+function goTab(id){
+  activeTab = id;
+  renderTabs();
+  const views = $('#views');
+  views.innerHTML = VIEWS[id]();
+  const mounts = {
+    calculator: mountCalculator, equations: mountEquations, stats: mountStats,
+    matrices: mountMatrices, graphing: mountGraphing, physics: mountPhysics,
+    chemistry: mountChemistry, converter: mountConverter, fractions: mountFractions,
+    complex: mountComplex, history: mountHistory, settings: mountSettings,
+  };
+  mounts[id]?.();
+}
+
+(function initTheme(){
+  const theme = LS.get('theme', 'dark');
+  document.documentElement.dataset.theme = theme;
+  $('#themeBtn').addEventListener('click', ()=&gt;{
+    const cur = document.documentElement.dataset.theme;
+    const next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    LS.set('theme', next);
+    if (activeTab === 'settings') goTab('settings');
+  });
+})();
+
+function tickClock(){
+  const el = $('#clock');
+  if (el) el.textContent = new Date().toLocaleTimeString();
+}
+setInterval(tickClock, 1000); tickClock();
+
+document.addEventListener('keydown', (e)=&gt;{
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
+  if (activeTab !== 'calculator') return;
+  if (/^[0-9.]$/.test(e.key)) { handleKey(e.key); e.preventDefault(); return; }
+  if (e.key === '+' || e.key === '-' || e.key === '*' || e.key === '/' || e.key === '^') { handleKey(e.key); e.preventDefault(); return; }
+  if (e.key === '(' || e.key === ')') { handleKey(e.key); e.preventDefault(); return; }
+  if (e.key === 'Enter' || e.key === '=') { doEval(); e.preventDefault(); return; }
+  if (e.key === 'Backspace') { handleKey('BACK'); e.preventDefault(); return; }
+  if (e.key === 'Escape') { handleKey('CLEAR'); e.preventDefault(); return; }
+});
+
+/* ============================================================
+   ADMOB INTEGRATION
+   App ID:          ca-app-pub-4144623947446284~7968598589
+   Interstitial ID: ca-app-pub-4144623947446284/1403190234
+   Works inside Capacitor / Cordova / native WebView wrappers.
+   ============================================================ */
+(function initAdMob(){
+  const ADMOB_APP_ID = 'ca-app-pub-4144623947446284~7968598589';
+  const ADMOB_INTERSTITIAL_ID = 'ca-app-pub-4144623947446284/1403190234';
+
+  // Try Capacitor community AdMob plugin first
+  const isNative = typeof window !== 'undefined' &amp;&amp; window.Capacitor &amp;&amp; window.Capacitor.isNativePlatform &amp;&amp; window.Capacitor.isNativePlatform();
+  const AdMobPlugin = (window.Capacitor &amp;&amp; window.Capacitor.Plugins &amp;&amp; window.Capacitor.Plugins.AdMob) || null;
+
+  if (AdMobPlugin) {
+    (async () =&gt; {
+      try {
+        await AdMobPlugin.initialize({
+          requestTrackingAuthorization: true,
+          testingDevices: [],
+          initializeForTesting: false
+        });
+        // Show adaptive banner at bottom if plugin supports it
+        try {
+          const { BannerAdPosition, BannerAdSize } = window.Capacitor.Plugins.AdMob;
+          await AdMobPlugin.showBanner({
+            adId: ADMOB_INTERSTITIAL_ID ? undefined : undefined, // banner id not created; skip unless provided
+            adSize: BannerAdSize &amp;&amp; BannerAdSize.ADAPTIVE_BANNER,
+            position: BannerAdPosition &amp;&amp; BannerAdPosition.BOTTOM_CENTER,
+            margin: 0,
+            isTesting: false
+          });
+        } catch (e) { /* banner not configured — ignore */ }
+        // Preload interstitial
+        await AdMobPlugin.prepareInterstitial({ adId: ADMOB_INTERSTITIAL_ID, isTesting: false });
+        document.body.classList.add('has-admob-banner');
+
+        let count = 0;
+        window.__showAdMaybe = async function(){
+          count++;
+          if (count % 5 !== 0) return; // show every 5 evaluations
+          try {
+            await AdMobPlugin.showInterstitial();
+            await AdMobPlugin.prepareInterstitial({ adId: ADMOB_INTERSTITIAL_ID, isTesting: false });
+          } catch (e) { /* ad not ready or closed */ }
+        };
+      } catch (err) {
+        console.warn('AdMob init failed:', err);
+        window.__showAdMaybe = function(){};
+      }
+    })();
+    return;
+  }
+
+  // Fallback: if the APK converter injects a global AdMob bridge
+  if (window.AndroidAdMob &amp;&amp; typeof window.AndroidAdMob.showInterstitial === 'function') {
+    let count = 0;
+    window.__showAdMaybe = function(){
+      count++;
+      if (count % 5 === 0) {
+        try { window.AndroidAdMob.showInterstitial(); } catch(e){}
+      }
+    };
+    return;
+  }
+
+  // Browser / non-native: no-op
+  window.__showAdMaybe = function(){};
+})();
+
+/* Expose for testing */
+window.__calc = { evaluate, fmt, Frac, matDet, matInverse, molarMass, Complex, computeStats };
+
+renderTabs();
+goTab('calculator');
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
 </body>
 </html>
